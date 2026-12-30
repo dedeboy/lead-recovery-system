@@ -2,7 +2,7 @@
 
 Public sales page for the 60-Second Lead Recovery System for roofing and restoration contractors.
 
-Live page: https://dedeboy.github.io/lead-recovery-system/
+Live preview: https://raw.githack.com/dedeboy/lead-recovery-system/main/index.html
 
 The page explains the offer, shows the four-step response flow, includes an ROI calculator, and lists founding-client and standard pricing.
 
