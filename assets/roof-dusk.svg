@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Roofing contractor on a roof at dusk with a glowing phone</title>
+  <desc id="desc">A coded illustration of a roofing contractor standing on a shingle roof at sunset, looking at a phone while a lead response signal rises into the sky.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1925"/>
+      <stop offset=".34" stop-color="#243447"/>
+      <stop offset=".58" stop-color="#5f4044"/>
+      <stop offset=".77" stop-color="#b85c35"/>
+      <stop offset=".93" stop-color="#ee9b53"/>
+      <stop offset="1" stop-color="#f6bd7c"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffe2ad" stop-opacity=".95"/>
+      <stop offset=".24" stop-color="#ffbd6e" stop-opacity=".62"/>
+      <stop offset=".62" stop-color="#ff9450" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#ff9450" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cloudDark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#172534" stop-opacity=".2"/>
+      <stop offset=".45" stop-color="#101b29" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#2b2f40" stop-opacity=".35"/>
+    </linearGradient>
+    <linearGradient id="cloudWarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#72505a" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#d3774c" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="roofRight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#243831"/>
+      <stop offset=".55" stop-color="#172822"/>
+      <stop offset="1" stop-color="#0c1714"/>
+    </linearGradient>
+    <linearGradient id="roofLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f302c"/>
+      <stop offset="1" stop-color="#0a1311"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#23332f"/>
+      <stop offset="1" stop-color="#0b1513"/>
+    </linearGradient>
+    <linearGradient id="phoneGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bff4ff"/>
+      <stop offset="1" stop-color="#62c8f4"/>
+    </linearGradient>
+    <pattern id="shingles" width="54" height="26" patternUnits="userSpaceOnUse" patternTransform="skewY(15)">
+      <rect width="54" height="26" fill="#1a2c25"/>
+      <path d="M0 13h54M27 0v13M0 26h54M0 0v13" fill="none" stroke="#0a1411" stroke-width="2" opacity=".62"/>
+      <path d="M3 3h21M30 16h21" fill="none" stroke="#3f5a4c" stroke-width="1.2" opacity=".28"/>
+    </pattern>
+    <filter id="blurCloud" x="-30%" y="-50%" width="160%" height="200%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="blurSoft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="3" seed="11" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0" result="gray"/>
+      <feComponentTransfer in="gray" result="faded">
+        <feFuncA type="table" tableValues="0 .16"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="900" height="1100" fill="url(#sky)"/>
+  <circle cx="286" cy="694" r="330" fill="url(#sunGlow)"/>
+  <circle cx="286" cy="694" r="62" fill="#ffd796" opacity=".88"/>
+
+  <!-- Stars -->
+  <g fill="#dcebf6">
+    <circle cx="94" cy="96" r="1.5" opacity=".55"/>
+    <circle cx="188" cy="148" r="1.1" opacity=".42"/>
+    <circle cx="332" cy="82" r="1.2" opacity=".5"/>
+    <circle cx="512" cy="126" r="1.4" opacity=".38"/>
+    <circle cx="688" cy="72" r="1.1" opacity=".52"/>
+    <circle cx="790" cy="178" r="1.5" opacity=".36"/>
+    <circle cx="120" cy="232" r="1" opacity=".35"/>
+    <circle cx="420" cy="228" r="1" opacity=".32"/>
+    <circle cx="604" cy="248" r="1.2" opacity=".3"/>
+  </g>
+
+  <!-- Storm clouds -->
+  <g filter="url(#blurCloud)">
+    <path d="M-80 242 C70 170 190 190 300 162 C420 130 520 182 642 158 C770 132 868 190 990 170 L990 354 L-80 378 Z" fill="url(#cloudDark)" opacity=".9"/>
+    <path d="M-60 388 C80 328 208 366 332 328 C448 292 542 332 660 310 C778 288 880 310 980 352 L980 452 L-60 486 Z" fill="url(#cloudWarm)" opacity=".8"/>
+    <path d="M470 268 C560 226 652 242 744 216 C828 194 900 222 980 208 L980 300 L470 322 Z" fill="#172331" opacity=".62"/>
+  </g>
+
+  <!-- Distant ridgeline and trees -->
+  <path d="M0 770 C94 728 168 752 246 724 C340 690 410 724 506 718 C612 710 690 750 782 738 C838 730 880 740 900 748 L900 1100 L0 1100 Z" fill="url(#hill)" opacity=".88"/>
+  <g fill="#0a1412" opacity=".9">
+    <path d="M62 820l22-58 20 58 15-38 18 38 8-22 16 22z"/>
+    <path d="M722 808l26-72 24 72 18-48 22 48 14-34 20 34z"/>
+    <path d="M846 844l18-48 18 48 12-30 16 30z"/>
+  </g>
+
+  <!-- Neighborhood roofs -->
+  <g opacity=".94">
+    <path d="M-20 852L142 762l166 94v150H-20z" fill="#0b1614"/>
+    <path d="M-20 856L142 768l166 92" fill="none" stroke="#b5673e" stroke-width="3" opacity=".5"/>
+    <rect x="58" y="918" width="34" height="44" fill="#d88e4c" opacity=".65"/>
+    <path d="M622 892l128-76 142 82v124H622z" fill="#0b1614"/>
+    <path d="M622 892l128-74 142 80" fill="none" stroke="#b5673e" stroke-width="3" opacity=".42"/>
+    <rect x="748" y="926" width="30" height="40" fill="#d88e4c" opacity=".45"/>
+  </g>
+
+  <!-- Main house roof -->
+  <g>
+    <path d="M-40 1008L490 690L512 700L6 1100L-40 1100Z" fill="url(#roofLeft)"/>
+    <path d="M490 690L938 872L938 1100L500 1100L500 704Z" fill="url(#roofRight)"/>
+    <path d="M-40 1008L490 690L512 700L6 1100L-40 1100Z" fill="url(#shingles)" opacity=".52"/>
+    <path d="M490 690L938 872L938 1100L500 1100L500 704Z" fill="url(#shingles)" opacity=".82"/>
+    <path d="M490 690L938 872" fill="none" stroke="#f6ab68" stroke-width="4" opacity=".72"/>
+    <path d="M-40 1008L490 690" fill="none" stroke="#d87e45" stroke-width="3" opacity=".42"/>
+    <path d="M490 690L500 1100" fill="none" stroke="#0a1411" stroke-width="4" opacity=".8"/>
+    <!-- chimney -->
+    <path d="M350 740h56v126h-56z" fill="#111b18"/>
+    <path d="M342 734h72v20h-72z" fill="#263731"/>
+    <path d="M350 741v118" fill="none" stroke="#8e5737" stroke-width="2" opacity=".48"/>
+    <!-- warm window under roof -->
+    <rect x="610" y="1010" width="60" height="58" fill="#e39a55" opacity=".54"/>
+    <path d="M640 1010v58M610 1039h60" fill="none" stroke="#101b17" stroke-width="4" opacity=".8"/>
+  </g>
+
+  <!-- Ladder -->
+  <g stroke="#0a1311" stroke-width="8" fill="none" stroke-linecap="round" opacity=".92">
+    <path d="M188 1100L346 816"/>
+    <path d="M242 1100L398 824"/>
+    <path d="M205 1064l65-6M229 1016l64-4M254 970l62-2M280 924l58 2M306 880l54 4M332 838l48 8"/>
+  </g>
+
+  <!-- Worker silhouette -->
+  <g>
+    <!-- legs -->
+    <path d="M650 766L642 690M674 770L680 692" fill="none" stroke="#0a1210" stroke-width="22" stroke-linecap="round"/>
+    <path d="M638 756L642 690" fill="none" stroke="#d77d45" stroke-width="3" opacity=".38" stroke-linecap="round"/>
+    <!-- torso -->
+    <path d="M642 690L640 612" fill="none" stroke="#0b1412" stroke-width="58" stroke-linecap="round"/>
+    <path d="M617 638C620 612 629 598 642 594" fill="none" stroke="#dc8349" stroke-width="4" opacity=".5" stroke-linecap="round"/>
+    <!-- tool belt -->
+    <path d="M612 678H672" fill="none" stroke="#d5a14e" stroke-width="10" stroke-linecap="round"/>
+    <path d="M654 679l6 32M630 679l-4 26" fill="none" stroke="#2a3b33" stroke-width="9" stroke-linecap="round"/>
+    <!-- left arm holding phone -->
+    <path d="M620 620C598 630 584 650 568 652" fill="none" stroke="#0b1412" stroke-width="18" stroke-linecap="round"/>
+    <!-- right arm -->
+    <path d="M664 620C684 640 692 658 692 678" fill="none" stroke="#0b1412" stroke-width="18" stroke-linecap="round"/>
+    <!-- head -->
+    <circle cx="642" cy="566" r="23" fill="#0a1310"/>
+    <!-- hard hat -->
+    <path d="M614 560C616 536 632 524 650 524C668 524 678 538 680 560Z" fill="#e0a04c"/>
+    <path d="M606 561H690" fill="none" stroke="#0a1310" stroke-width="8" stroke-linecap="round"/>
+    <path d="M634 530C634 540 632 550 632 560" fill="none" stroke="#f5c67b" stroke-width="3" opacity=".6" stroke-linecap="round"/>
+    <!-- phone + glow -->
+    <circle cx="562" cy="650" r="48" fill="#8ee6ff" opacity=".17" filter="url(#blurSoft)"/>
+    <rect x="553" y="636" width="22" height="31" rx="4" fill="url(#phoneGlow)" transform="rotate(-8 564 651)"/>
+    <rect x="558" y="641" width="12" height="19" rx="1.5" fill="#0e2d42" opacity=".8" transform="rotate(-8 564 651)"/>
+  </g>
+
+  <!-- Holographic signal arcs rising from the phone -->
+  <g fill="none" stroke="#b9f1ff" stroke-linecap="round" opacity=".62">
+    <path d="M534 624C510 590 496 552 492 506" stroke-width="2.4" stroke-dasharray="2 12"/>
+    <path d="M512 614C484 576 468 532 466 486" stroke-width="1.4" opacity=".6" stroke-dasharray="1 13"/>
+    <path d="M556 606C544 574 538 540 536 504" stroke-width="1.6" opacity=".45" stroke-dasharray="1 10"/>
+    <circle cx="492" cy="498" r="3.4" fill="#c5f5ff" stroke="none" opacity=".85"/>
+    <circle cx="466" cy="480" r="2.3" fill="#c5f5ff" stroke="none" opacity=".7"/>
+  </g>
+
+  <!-- Foreground shadow -->
+  <path d="M0 1100V1056C240 1028 624 1034 900 1080V1100Z" fill="#060c0b"/>
+  <rect width="900" height="1100" filter="url(#grain)" opacity=".72"/>
+</svg>
