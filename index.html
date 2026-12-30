@@ -604,18 +604,232 @@
     .equation,.step,.price-card,details,.guarantee,.roi,.next,.contact-card,.field-band-frame{box-shadow:none !important; backdrop-filter:none !important}
   }
 </style>
+
+<style id="paper-faq">
+  /* Paper-unfolding FAQ accordion, all expandable sections */
+  .faq-grid{gap:16px 22px}
+  .faq-grid details.faq-item{
+    overflow:hidden; padding:0 22px; border-radius:22px;
+    background:linear-gradient(135deg, rgba(255,255,255,.88) 0%, rgba(255,250,240,.72) 58%, rgba(255,255,255,.52) 100%);
+    border:1px solid rgba(255,255,255,.82);
+    box-shadow:0 22px 52px rgba(20,35,28,.14), 0 10px 24px rgba(231,86,42,.08), 14px 16px 40px rgba(108,220,255,.10), -14px 16px 38px rgba(255,140,195,.09), inset 0 1px 0 rgba(255,255,255,.92);
+    -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+    transition:box-shadow .35s ease, border-color .35s ease;
+  }
+  .faq-grid details.faq-item.faq-open{
+    border-color:rgba(255,255,255,.94);
+    box-shadow:0 34px 78px rgba(20,35,28,.18), 0 14px 32px rgba(231,86,42,.12), 18px 22px 52px rgba(108,220,255,.14), -18px 22px 48px rgba(255,140,195,.12), inset 0 1px 0 rgba(255,255,255,.96);
+  }
+  .faq-item summary{
+    padding:19px 34px 19px 0; font-weight:700; letter-spacing:-.015em;
+    text-shadow:0 1px 0 rgba(255,255,255,.65), 0 8px 18px rgba(19,32,27,.10);
+    transition:color .25s ease;
+  }
+  .faq-item summary:hover{color:var(--orange-dark)}
+  .faq-item summary::after{
+    content:"+"; right:0; top:17px; width:26px; height:26px; display:grid; place-items:center;
+    border-radius:50%; font-size:18px; line-height:1; color:var(--orange-dark);
+    background:rgba(255,255,255,.55); border:1px solid rgba(255,255,255,.8);
+    box-shadow:0 8px 18px rgba(19,32,27,.10), inset 0 1px 0 rgba(255,255,255,.9);
+    transition:transform .42s cubic-bezier(.2,.8,.22,1), background .3s ease, box-shadow .3s ease;
+  }
+  .faq-item[open] summary::after{content:"−"; transform:rotate(180deg)}
+  .faq-item.faq-open summary::after{
+    background:linear-gradient(180deg, #f5754b, #e7562a); color:#fff; border-color:rgba(255,255,255,.45);
+    box-shadow:0 10px 22px rgba(231,86,42,.3), inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .faq-panel{
+    overflow:hidden; transform-origin:top center;
+    transition:height .58s cubic-bezier(.2,.8,.22,1), opacity .34s ease, transform .58s cubic-bezier(.2,.8,.22,1);
+  }
+  .faq-panel-inner{
+    position:relative; padding:1px 2px 1px; border-radius:0 0 16px 16px;
+    background:linear-gradient(180deg, rgba(255,255,255,.8) 0%, rgba(255,250,240,.58) 55%, rgba(255,255,255,.4) 100%);
+    box-shadow:inset 0 16px 18px -18px rgba(19,32,27,.58), inset 0 -1px 0 rgba(255,255,255,.7);
+  }
+  .faq-panel-inner::before{
+    content:""; position:absolute; left:-6px; right:-6px; top:0; height:13px; pointer-events:none;
+    background:linear-gradient(180deg, rgba(255,255,255,.82) 0%, rgba(19,32,27,.12) 72%, rgba(19,32,27,0) 100%);
+    border-radius:0 0 50% 50% / 0 0 100% 100%; opacity:.7; transform:scaleY(.72); transform-origin:top center;
+  }
+  .faq-item .faq-answer{margin:0 0 19px; padding-top:0; color:var(--ink-2); line-height:1.6; text-shadow:0 1px 0 rgba(255,255,255,.55), 0 8px 16px rgba(19,32,27,.06)}
+  .js .faq-panel{
+    height:0; opacity:0;
+    transform:perspective(900px) rotateX(-30deg) translateY(-7px) scaleY(.92);
+  }
+  .js .faq-item.faq-open > .faq-panel{
+    opacity:1; transform:perspective(900px) rotateX(0deg) translateY(0) scaleY(1);
+  }
+  .js .faq-item .faq-answer{
+    opacity:0; transform:translateY(-9px);
+    transition:opacity .32s ease .1s, transform .46s cubic-bezier(.2,.8,.22,1) .06s;
+  }
+  .js .faq-item.faq-open .faq-answer{opacity:1; transform:translateY(0)}
+  @media (max-width:600px){
+    .faq-grid{gap:13px}
+    .faq-grid details.faq-item{padding:0 18px; border-radius:22px}
+    .faq-item summary{padding:17px 32px 17px 0; font-size:15px}
+    .faq-item summary::after{top:15px; width:24px; height:24px; font-size:17px}
+    .faq-panel{transform-origin:top center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .faq-panel{transition:opacity .2s ease}
+    .js .faq-panel{transform:none}
+    .js .faq-item .faq-answer{transform:none; transition:opacity .2s ease}
+    .faq-item summary::after{transition:none}
+  }
+  @media print{
+    .faq-grid details.faq-item{box-shadow:none !important; background:#fff !important}
+    .js .faq-panel{height:auto !important; opacity:1 !important; transform:none !important}
+    .js .faq-item .faq-answer{opacity:1 !important; transform:none !important}
+  }
+</style>
+
+<style id="faq-polish">
+  /* Icon toggles replace the old text symbols */
+  .faq-item summary::after{display:none !important; content:none !important}
+  .faq-item summary{padding-right:48px !important}
+  .faq-toggle{
+    position:absolute; right:0; top:50%; width:30px; height:30px; display:grid; place-items:center;
+    border-radius:50%; color:var(--orange-dark); background:rgba(255,255,255,.58);
+    border:1px solid rgba(255,255,255,.86); box-shadow:0 8px 18px rgba(19,32,27,.11), inset 0 1px 0 rgba(255,255,255,.92);
+    transform:translateY(-50%); transition:transform .42s cubic-bezier(.2,.8,.22,1), background .3s ease, color .3s ease, box-shadow .3s ease;
+    pointer-events:none;
+  }
+  .faq-toggle svg{display:block; width:16px; height:16px; filter:drop-shadow(0 1px 1px rgba(19,32,27,.16))}
+  .faq-item[open] .faq-toggle{transform:translateY(-50%) rotate(180deg)}
+  .faq-item.faq-open .faq-toggle{
+    background:linear-gradient(180deg, #f5754b, #e7562a); color:#fff; border-color:rgba(255,255,255,.48);
+    box-shadow:0 10px 22px rgba(231,86,42,.32), inset 0 1px 0 rgba(255,255,255,.42);
+  }
+  .faq-item.faq-open .faq-toggle svg{filter:drop-shadow(0 1px 2px rgba(99,25,5,.3))}
+
+  /* Soft glass shadow behind the answer text inside each expandable card */
+  .faq-item .faq-answer{
+    margin:2px 0 18px; padding:13px 15px 14px; border-radius:15px;
+    background:linear-gradient(135deg, rgba(255,255,255,.72) 0%, rgba(255,250,240,.46) 58%, rgba(255,255,255,.34) 100%);
+    border:1px solid rgba(255,255,255,.82);
+    box-shadow:0 16px 34px rgba(20,35,28,.11), 0 7px 18px rgba(231,86,42,.07), 11px 13px 28px rgba(108,220,255,.10), -11px 13px 26px rgba(255,140,195,.08), inset 0 1px 0 rgba(255,255,255,.9);
+    color:var(--ink-2);
+    text-shadow:0 1px 0 rgba(255,255,255,.85), 0 7px 16px rgba(19,32,27,.13), 0 2px 6px rgba(19,32,27,.06);
+  }
+  .faq-panel-inner{padding:0 2px 1px}
+  @media (max-width:600px){
+    .faq-item summary{padding-right:42px !important}
+    .faq-toggle{width:28px; height:28px}
+    .faq-toggle svg{width:15px; height:15px}
+    .faq-item .faq-answer{padding:12px 13px 13px; font-size:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .faq-toggle{transition:none}
+    .faq-item[open] .faq-toggle{transform:translateY(-50%) rotate(180deg)}
+  }
+  @media print{
+    .faq-item .faq-answer{background:#fff !important; box-shadow:none !important}
+  }
+</style>
+
+<style id="real-images">
+  /* Step icons replace the old 01–04 counters */
+  .step::before{display:none !important; content:none !important}
+  .step{counter-reset:none; padding-top:26px}
+  .step-icon{
+    width:52px; height:52px; display:grid; place-items:center; margin-bottom:16px; border-radius:17px;
+    color:var(--orange-dark); background:linear-gradient(135deg, rgba(255,255,255,.86), rgba(255,255,255,.46));
+    border:1px solid rgba(255,255,255,.86);
+    box-shadow:0 14px 30px rgba(20,35,28,.13), 0 6px 16px rgba(231,86,42,.12), 10px 12px 24px rgba(108,220,255,.12), -10px 12px 22px rgba(255,140,195,.10), inset 0 1px 0 rgba(255,255,255,.95);
+    -webkit-backdrop-filter:blur(18px) saturate(160%); backdrop-filter:blur(18px) saturate(160%);
+  }
+  .step-icon svg{display:block; filter:drop-shadow(0 2px 4px rgba(19,32,27,.16))}
+  .step:nth-child(1) .step-icon{color:#c7431b}
+  .step:nth-child(2) .step-icon{color:#0d6f8c; box-shadow:0 14px 30px rgba(20,35,28,.13), 0 6px 16px rgba(108,220,255,.18), 10px 12px 24px rgba(108,220,255,.16), -10px 12px 22px rgba(255,140,195,.08), inset 0 1px 0 rgba(255,255,255,.95)}
+  .step:nth-child(3) .step-icon{color:#4d7a20; box-shadow:0 14px 30px rgba(20,35,28,.13), 0 6px 16px rgba(154,200,65,.18), 10px 12px 24px rgba(217,239,134,.18), -10px 12px 22px rgba(108,220,255,.08), inset 0 1px 0 rgba(255,255,255,.95)}
+  .step:nth-child(4) .step-icon{color:#8a3f8f; box-shadow:0 14px 30px rgba(20,35,28,.13), 0 6px 16px rgba(255,140,195,.18), 10px 12px 24px rgba(255,140,195,.16), -10px 12px 22px rgba(108,220,255,.10), inset 0 1px 0 rgba(255,255,255,.95)}
+
+  /* Real-life imagery */
+  .page-picture{background:#dfd5c4}
+  .page-picture img{filter:saturate(.88) contrast(1.03) brightness(1.02); object-position:center top}
+  .page-picture::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(circle at 10% 8%, rgba(217,239,134,.24), transparent 34rem),
+      radial-gradient(circle at 92% 14%, rgba(255,146,205,.16), transparent 36rem),
+      linear-gradient(180deg, rgba(251,247,237,.82) 0%, rgba(248,243,232,.72) 42%, rgba(247,242,231,.8) 100%);
+  }
+  .hero-visual img{filter:saturate(.96) contrast(1.04)}
+  .hero-visual::before{
+    content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:linear-gradient(180deg, rgba(7,15,20,.10) 0%, rgba(7,15,20,0) 36%, rgba(7,15,20,.42) 100%);
+  }
+  .field-band-frame{
+    display:block !important; height:clamp(300px, 36vw, 430px) !important; position:relative;
+    border-radius:28px; overflow:hidden; background:#0d1915;
+    border:1px solid rgba(255,255,255,.42);
+    box-shadow:0 36px 86px rgba(19,32,27,.28), 0 14px 34px rgba(231,86,42,.13), -18px 24px 54px rgba(108,220,255,.16), 18px 24px 54px rgba(255,140,198,.12), inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  .field-band-frame > img{
+    position:absolute !important; inset:0 !important; width:100% !important; height:100% !important;
+    object-fit:cover !important; object-position:center 45% !important; filter:saturate(.95) contrast(1.03);
+  }
+  .field-band-frame::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(180deg, rgba(9,20,17,.06) 0%, rgba(9,20,17,0) 55%, rgba(9,20,17,.24) 100%);
+  }
+  .step p{text-shadow:0 1px 0 rgba(255,255,255,.55), 0 8px 18px rgba(19,32,27,.07)}
+  @media (max-width:700px){
+    .field-band-frame{height:280px !important; border-radius:24px}
+    .field-band-frame > img{object-position:center 48% !important}
+    .step-icon{width:48px; height:48px; border-radius:16px; margin-bottom:14px}
+  }
+  @media (prefers-reduced-transparency:reduce), (prefers-contrast:more){
+    .step-icon{-webkit-backdrop-filter:none !important; backdrop-filter:none !important}
+  }
+</style>
+
+<style id="nexora-brand">
+  /* Real brand lockup */
+  .brand{gap:13px; align-items:center}
+  .brand-mark{width:50px; height:50px}
+  .brand-lockup{display:flex; flex-direction:column; justify-content:center; line-height:1}
+  .brand-name{
+    font-family:var(--display); font-size:22px; line-height:1; font-weight:800; letter-spacing:.16em; text-transform:uppercase;
+    text-shadow:0 1px 0 rgba(255,255,255,.72), 0 8px 18px rgba(19,32,27,.16);
+  }
+  .brand-sub{
+    margin-top:4px; font-family:var(--sans); font-size:10px; line-height:1; font-weight:700; letter-spacing:.5em; text-transform:uppercase;
+    color:var(--muted); text-shadow:0 1px 0 rgba(255,255,255,.6);
+  }
+  /* Full-page real-life photo wash */
+  .page-picture img{object-position:center 28%}
+  .page-picture::after{
+    background:
+      radial-gradient(circle at 10% 8%, rgba(217,239,134,.2), transparent 34rem),
+      radial-gradient(circle at 92% 14%, rgba(255,146,205,.14), transparent 36rem),
+      radial-gradient(circle at 50% 92%, rgba(108,220,255,.12), transparent 34rem),
+      linear-gradient(180deg, rgba(251,247,237,.77) 0%, rgba(248,243,232,.66) 42%, rgba(247,242,231,.74) 100%);
+  }
+  .hero-visual img{object-position:38% center}
+  @media (max-width:600px){
+    .brand-mark{width:44px; height:44px}
+    .brand-name{font-size:19px; letter-spacing:.14em}
+    .brand-sub{font-size:9px; letter-spacing:.46em; margin-top:3px}
+  }
+</style>
 </head>
 <body>
-<div class="page-picture" aria-hidden="true"><img src="assets/page-backdrop.svg" alt="" width="1600" height="1000"></div>
+<div class="page-picture" aria-hidden="true"><img src="assets/page-backdrop.jpg" alt="" width="1600" height="1000"></div>
 
 
 <div class="wrap">
   <header class="topbar">
-    <div class="brand">
+    <div class="brand" aria-label="Nexora Studio">
       <span class="brand-mark" aria-hidden="true">
-        <img src="assets/logo-mark.svg" alt="" width="46" height="46">
+        <img src="assets/logo-mark.svg" alt="" width="48" height="48">
       </span>
-      <span>Nexora Studio</span>
+      <span class="brand-lockup" aria-hidden="true">
+        <span class="brand-name">Nexora</span>
+        <span class="brand-sub">Studio</span>
+      </span>
     </div>
     <div class="top-meta">For roofing &amp; restoration contractors<br>Built by Nexora Studio</div>
   </header>
@@ -638,7 +852,7 @@
 
       <aside class="holo-stage" aria-label="Illustration of a missed call becoming a booked estimate">
         <figure class="hero-visual">
-          <img src="assets/roof-dusk.svg" alt="Illustration of a roofing contractor on a shingle roof at dusk, looking at a glowing phone" width="900" height="1100">
+          <img src="assets/roof-dusk.jpg" alt="Roofing contractor working on a roof at dusk" width="900" height="1100" fetchpriority="high">
         </figure>
         <div class="holo-beam" aria-hidden="true"></div>
         <div class="holo-rings" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -679,18 +893,10 @@
       </div>
     </section>
 
-    <section class="field-band" aria-labelledby="field-title">
+    <section class="field-band" aria-label="Roofing and restoration work">
       <div class="wrap">
         <div class="field-band-frame">
-          <img src="assets/roof-crew-wide.svg" alt="Illustration of a roofing crew working on a tarped roof at dusk" width="1600" height="700">
-          <div class="field-band-overlay">
-            <p class="field-band-kicker">Built for the job site</p>
-            <h2 id="field-title">The lead does not wait for the crew to come down.</h2>
-            <p class="field-band-sub">60-second response. 14 days of follow-up. One less thing for the office to chase.</p>
-          </div>
-          <div class="field-band-holo" aria-hidden="true">
-            <span>MISSED CALL</span><i></i><span>TEXT SENT</span><i></i><span>BOOKED</span>
-          </div>
+          <img src="assets/roof-crew.jpg" alt="Roofing crew working on a real roof" width="1600" height="900" loading="lazy">
         </div>
       </div>
     </section>
@@ -703,18 +909,22 @@
       </div>
       <div class="steps">
         <article class="step">
+          <div class="step-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3.5h3l1.2 4-2 1.4a13.8 13.8 0 0 0 5.4 5.4l1.4-2 4 1.2v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 5.5 5.7a2 2 0 0 1 2-2.2z"/><path d="M15.5 5.5h5"/><path d="M18.2 3l2.8 2.5-2.8 2.5"/></svg></div>
           <h3>Missed call or form lead comes in</h3>
           <p>A call rings out, or a website or Facebook form arrives. The system catches the event and starts the response.</p>
         </article>
         <article class="step">
+          <div class="step-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3v-3H4.5A1.5 1.5 0 0 1 3 15V7a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M7.5 9.5h9"/><path d="M7.5 12.5h5.5"/><path d="M18 2.8v4.4"/><path d="M16.2 4.6h3.6"/></svg></div>
           <h3>Text back inside 60 seconds</h3>
           <p>The lead gets a short, human-sounding text from your business. No app download, no hold music, no waiting until morning.</p>
         </article>
         <article class="step">
+          <div class="step-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17"/><path d="M8 14.5l2.4 2.4 4.8-4.8"/></svg></div>
           <h3>Qualify and book</h3>
           <p>Three to five quick questions capture the service, location, urgency, and fit. Qualified leads get your booking link or a direct handoff to the office.</p>
         </article>
         <article class="step">
+          <div class="step-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 11.2a8 8 0 0 1 13.6-4.6l2.2 2.1"/><path d="M20.2 4.4v4.5h-4.5"/><path d="M19.8 12.8a8 8 0 0 1-13.6 4.6l-2.2-2.1"/><path d="M3.8 19.6v-4.5h4.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></div>
           <h3>Follow up for 14 days</h3>
           <p>Leads who do not book get five touches across text and email. The sequence stops the moment they reply, book, or opt out.</p>
         </article>
@@ -834,37 +1044,37 @@
         <h2 id="faq-title">The short answers.</h2>
       </div>
       <div class="faq-grid">
-        <details open>
-          <summary>We already use an answering service. Why would we need this?</summary>
-          <p>An answering service can cover live calls. The gap is usually what happens when a call rings out, a form arrives after hours, or a lead does not book on the first call. This system texts back missed calls in under 60 seconds and follows up five times. It can work alongside your answering service, not replace it.</p>
+        <details class="faq-item" open>
+          <summary>We already use an answering service. Why would we need this?<span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="faq-panel"><div class="faq-panel-inner"><p class="faq-answer">An answering service can cover live calls. The gap is usually what happens when a call rings out, a form arrives after hours, or a lead does not book on the first call. This system texts back missed calls in under 60 seconds and follows up five times. It can work alongside your answering service, not replace it.</p></div></div>
         </details>
-        <details>
-          <summary>Do we have to change our phone number?</summary>
-          <p>No. The system can work with your existing business number through call forwarding or your phone provider's missed-call notifications. If you run paid ads, we can also set up a tracking number for those campaigns.</p>
+        <details class="faq-item">
+          <summary>Do we have to change our phone number?<span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="faq-panel"><div class="faq-panel-inner"><p class="faq-answer">No. The system can work with your existing business number through call forwarding or your phone provider's missed-call notifications. If you run paid ads, we can also set up a tracking number for those campaigns.</p></div></div>
         </details>
-        <details>
-          <summary>What software do we need, and who pays for it?</summary>
-          <p>You own and pay for the accounts directly. If you already have a CRM with workflows and SMS, we configure it. If not, we set up a platform that includes missed-call text-back, workflows, and a calendar. Expect roughly $100–$300 per month for the platform depending on the plan, plus normal messaging fees. You keep the account and the data.</p>
+        <details class="faq-item">
+          <summary>What software do we need, and who pays for it?<span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="faq-panel"><div class="faq-panel-inner"><p class="faq-answer">You own and pay for the accounts directly. If you already have a CRM with workflows and SMS, we configure it. If not, we set up a platform that includes missed-call text-back, workflows, and a calendar. Expect roughly $100–$300 per month for the platform depending on the plan, plus normal messaging fees. You keep the account and the data.</p></div></div>
         </details>
-        <details>
-          <summary>How long does it take, and how much of our time does it need?</summary>
-          <p>About seven business days from completed onboarding. You need one 45-minute kickoff call, access to your phone, calendar, and lead forms, and quick approval of the messages. Most of the work is done for you.</p>
+        <details class="faq-item">
+          <summary>How long does it take, and how much of our time does it need?<span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="faq-panel"><div class="faq-panel-inner"><p class="faq-answer">About seven business days from completed onboarding. You need one 45-minute kickoff call, access to your phone, calendar, and lead forms, and quick approval of the messages. Most of the work is done for you.</p></div></div>
         </details>
-        <details>
-          <summary>Is this an AI chatbot?</summary>
-          <p>The core system is automated text-back, short qualification questions, booking, and follow-up. You approve every message. Optional AI replies can answer common questions or summarize conversations, but the offer does not depend on them.</p>
+        <details class="faq-item">
+          <summary>Is this an AI chatbot?<span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="faq-panel"><div class="faq-panel-inner"><p class="faq-answer">The core system is automated text-back, short qualification questions, booking, and follow-up. You approve every message. Optional AI replies can answer common questions or summarize conversations, but the offer does not depend on them.</p></div></div>
         </details>
-        <details>
-          <summary>What about consent, opt-outs, and messaging rules?</summary>
-          <p>We configure opt-out handling and use a compliant messaging platform. Your forms should tell leads that they may receive texts, and you need to honor opt-outs. Before launch, we review the messaging setup and what your platform requires. This is not legal advice.</p>
+        <details class="faq-item">
+          <summary>What about consent, opt-outs, and messaging rules?<span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="faq-panel"><div class="faq-panel-inner"><p class="faq-answer">We configure opt-out handling and use a compliant messaging platform. Your forms should tell leads that they may receive texts, and you need to honor opt-outs. Before launch, we review the messaging setup and what your platform requires. This is not legal advice.</p></div></div>
         </details>
-        <details>
-          <summary>What happens after the first 30 days?</summary>
-          <p>You can keep the system running on your own or keep me on for $1,000 per month. That covers monitoring, message and workflow changes, and a monthly one-page report. Cancel with 14 days' notice.</p>
+        <details class="faq-item">
+          <summary>What happens after the first 30 days?<span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="faq-panel"><div class="faq-panel-inner"><p class="faq-answer">You can keep the system running on your own or keep me on for $1,000 per month. That covers monitoring, message and workflow changes, and a monthly one-page report. Cancel with 14 days' notice.</p></div></div>
         </details>
-        <details>
-          <summary>Do you guarantee more booked jobs?</summary>
-          <p>No. I guarantee the system is delivered and live within seven business days after onboarding, or you get the setup fee back. Results depend on your lead volume, market, pricing, and how your team handles booked estimates. The ROI calculator is an estimate, not a promise.</p>
+        <details class="faq-item">
+          <summary>Do you guarantee more booked jobs?<span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="faq-panel"><div class="faq-panel-inner"><p class="faq-answer">No. I guarantee the system is delivered and live within seven business days after onboarding, or you get the setup fee back. Results depend on your lead volume, market, pricing, and how your team handles booked estimates. The ROI calculator is an estimate, not a promise.</p></div></div>
         </details>
       </div>
     </section>
@@ -901,7 +1111,7 @@
 
   <footer>
     <div class="wrap">
-      <p>This page describes a service and provides an illustrative calculator. It is not a guarantee of revenue, leads, or booked jobs. Third-party software and messaging fees are paid by the client directly. Example conversation is illustrative.</p>
+      <p>This page describes a service and provides an illustrative calculator. It is not a guarantee of revenue, leads, or booked jobs. Third-party software and messaging fees are paid by the client directly. Example conversation is illustrative. Roofing photography: Jeuwre, CC0, via Wikimedia Commons.</p>
       <p>© 2027 Nexora Studio · United States · Canada · Netherlands · Australia</p>
     </div>
   </footer>
@@ -909,6 +1119,7 @@
 
 <script>
   (function () {
+    document.documentElement.classList.add("js");
     var ids = ["leads", "missed", "close", "job", "recovery"];
     var inputs = {};
     ids.forEach(function (id) { inputs[id] = document.getElementById(id); });
@@ -992,6 +1203,78 @@
         visual.style.setProperty("--tilt-x", "0deg");
       });
     }
+
+    var faqItems = document.querySelectorAll(".faq-item");
+    faqItems.forEach(function (item) {
+      var summary = item.querySelector("summary");
+      var panel = item.querySelector(".faq-panel");
+      if (!summary || !panel) return;
+      var closing = false;
+
+      if (item.open) {
+        item.classList.add("faq-open");
+        panel.style.height = "auto";
+      }
+
+      summary.addEventListener("click", function (event) {
+        event.preventDefault();
+        if (closing) return;
+
+        if (item.open && item.classList.contains("faq-open")) {
+          var startHeight = panel.scrollHeight;
+          panel.style.height = startHeight + "px";
+          void panel.offsetHeight;
+          item.classList.remove("faq-open");
+          panel.style.height = "0px";
+          closing = true;
+
+          var onCloseEnd = function (e) {
+            if (e.propertyName !== "height") return;
+            panel.removeEventListener("transitionend", onCloseEnd);
+            closing = false;
+            item.open = false;
+            panel.style.height = "";
+          };
+          panel.addEventListener("transitionend", onCloseEnd);
+          window.setTimeout(function () {
+            if (closing) {
+              panel.removeEventListener("transitionend", onCloseEnd);
+              closing = false;
+              item.open = false;
+              panel.style.height = "";
+            }
+          }, 760);
+        } else {
+          item.open = true;
+          item.classList.add("faq-open");
+          panel.style.height = "0px";
+          void panel.offsetHeight;
+          panel.style.height = panel.scrollHeight + "px";
+
+          var onOpenEnd = function (e) {
+            if (e.propertyName !== "height") return;
+            panel.removeEventListener("transitionend", onOpenEnd);
+            if (item.open && item.classList.contains("faq-open")) panel.style.height = "auto";
+          };
+          panel.addEventListener("transitionend", onOpenEnd);
+          window.setTimeout(function () {
+            if (item.open && item.classList.contains("faq-open")) {
+              panel.removeEventListener("transitionend", onOpenEnd);
+              panel.style.height = "auto";
+            }
+          }, 860);
+        }
+      });
+    });
+
+    window.addEventListener("resize", function () {
+      faqItems.forEach(function (item) {
+        if (item.open && item.classList.contains("faq-open")) {
+          var panel = item.querySelector(".faq-panel");
+          if (panel) panel.style.height = "auto";
+        }
+      });
+    });
   })();
 </script>
 </body>
