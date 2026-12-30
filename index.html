@@ -3,588 +3,575 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lead Recovery System for Roofing and Restoration Contractors</title>
+<title>60-Second Lead Recovery System | For Roofing &amp; Restoration Contractors</title>
 <meta name="description" content="A 60-second lead recovery system for roofing and restoration contractors. Missed calls and after-hours form leads get a text back, qualifying questions, and a booking link.">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
 <style>
   :root{
-    --ink:#14222c;
-    --ink-soft:#334754;
-    --muted:#5a6b77;
-    --white:#ffffff;
-    --surface:#f2f6f9;
-    --line:#d6e0e6;
-    --line-strong:#aebfcb;
-    --brand:#124b73;
-    --brand-dark:#0b3552;
-    --brand-deep:#092a40;
-    --brand-tint:#e8f0f6;
-    --alert:#c34a1c;
-    --alert-bg:#fcebe4;
-    --success:#156b4d;
-    --success-bg:#e5f2ec;
-    --amber:#a46212;
-    --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
-    --sans:"Barlow","Helvetica Neue",Arial,sans-serif;
-    --mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
-    --radius:4px;
-    --measure:1180px;
+    --ink:#13201b;
+    --ink-2:#22362d;
+    --paper:#f7f3e8;
+    --paper-2:#fffdf7;
+    --orange:#e7562a;
+    --orange-dark:#c7431b;
+    --lime:#d9ef86;
+    --muted:#5c6b62;
+    --line:rgba(19,32,27,.16);
+    --shadow:0 18px 50px rgba(19,32,27,.12);
+    --display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:"Avenir Next","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    --radius:18px;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth; scroll-padding-top:88px}
+  html{scroll-behavior:smooth}
   body{
     margin:0;
-    background:var(--white);
+    background:
+      radial-gradient(circle at 8% 6%, rgba(217,239,134,.28), transparent 26rem),
+      radial-gradient(circle at 92% 16%, rgba(231,86,42,.10), transparent 30rem),
+      var(--paper);
     color:var(--ink);
     font-family:var(--sans);
-    font-size:17px;
     line-height:1.55;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{width:min(var(--measure), calc(100% - 48px)); margin:0 auto}
-  a{color:var(--brand); text-underline-offset:3px}
-  button,input{font:inherit}
-  :focus-visible{outline:3px solid var(--amber); outline-offset:3px}
-
-  .skip-link{
-    position:absolute; left:-9999px; top:0; background:var(--ink); color:#fff;
-    padding:12px 16px; z-index:100; text-decoration:none;
+  .wrap{width:min(1120px, calc(100% - 40px)); margin:0 auto}
+  a{color:inherit}
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+    padding:22px 0; border-bottom:1px solid var(--line);
   }
-  .skip-link:focus{left:16px; top:16px}
-
-  /* Header */
-  .topbar{background:var(--white); border-bottom:1px solid var(--line)}
-  .topbar-inner{
-    display:flex; align-items:center; justify-content:space-between; gap:24px;
-    min-height:74px;
-  }
-  .brand{display:flex; align-items:center; gap:14px; text-decoration:none; color:var(--ink)}
+  .brand{display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.02em}
   .brand-mark{
-    width:36px; height:36px; border:2px solid var(--brand); border-radius:2px;
+    width:38px; height:38px; border-radius:50%; background:var(--ink); color:var(--lime);
     display:grid; place-items:center; flex:0 0 auto;
   }
-  .brand-mark svg{width:22px; height:22px; display:block}
-  .brand-name{font-family:var(--display); font-size:23px; line-height:1; font-weight:700; letter-spacing:.01em}
-  .brand-sub{display:block; margin-top:4px; font-size:12px; line-height:1.2; color:var(--muted); font-weight:500}
-  .top-actions{display:flex; align-items:center; gap:24px}
-  .markets{font-size:13px; line-height:1.35; color:var(--muted); text-align:right; max-width:230px}
-  .topbar .btn{min-height:42px; padding:10px 16px; font-size:14px}
-
-  /* Buttons */
-  .btn{
-    display:inline-flex; align-items:center; justify-content:center; gap:9px;
-    min-height:50px; padding:13px 20px; border:1px solid transparent; border-radius:var(--radius);
-    background:transparent; color:var(--brand); text-decoration:none; cursor:pointer;
-    font-weight:700; font-size:15px; line-height:1.2; text-align:center;
-    transition:background-color .16s ease, border-color .16s ease, color .16s ease;
+  .brand-mark svg{width:21px; height:21px}
+  .top-meta{font-size:13px; color:var(--muted); text-align:right; letter-spacing:.02em}
+  .hero{
+    display:grid; grid-template-columns:minmax(0,1.18fr) minmax(300px,.82fr);
+    gap:52px; align-items:center; padding:72px 0 84px;
   }
-  .btn svg{width:18px; height:18px; flex:0 0 auto}
-  .btn-primary{background:var(--brand); border-color:var(--brand); color:#fff}
-  .btn-primary:hover{background:var(--brand-dark); border-color:var(--brand-dark)}
-  .btn-secondary{background:#fff; border-color:var(--line-strong); color:var(--ink)}
-  .btn-secondary:hover{border-color:var(--brand); color:var(--brand)}
-  .btn-light{background:#fff; border-color:#fff; color:var(--brand-dark)}
-  .btn-light:hover{background:var(--brand-tint); border-color:var(--brand-tint)}
-  .btn-outline-light{background:transparent; border-color:rgba(255,255,255,.55); color:#fff}
-  .btn-outline-light:hover{border-color:#fff; background:rgba(255,255,255,.08)}
-
-  /* Hero */
-  .hero{padding:66px 0 74px}
-  .hero-grid{display:grid; grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr); gap:56px; align-items:center}
-  .audience{margin:0 0 16px; font-size:15px; line-height:1.3; font-weight:700; color:var(--brand)}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:9px;
+    font-size:12px; font-weight:800; letter-spacing:.13em; text-transform:uppercase;
+    color:var(--orange-dark); margin:0 0 20px;
+  }
+  .eyebrow::before{content:""; width:22px; height:2px; background:currentColor}
   h1{
-    margin:0 0 22px; max-width:13.5ch;
-    font-family:var(--display); font-weight:700; font-size:clamp(54px,6.2vw,84px);
-    line-height:.96; letter-spacing:-.005em; color:var(--ink);
+    font-family:var(--display); font-weight:600; font-size:clamp(42px, 5.2vw, 70px);
+    line-height:1.02; letter-spacing:-.025em; margin:0 0 24px; max-width:14ch;
   }
-  .lede{max-width:57ch; margin:0 0 28px; font-size:clamp(17px,1.5vw,20px); line-height:1.55; color:var(--ink-soft)}
-  .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:30px}
-  .hero-facts{
-    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0;
-    max-width:600px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  h1 em{font-style:normal; color:var(--orange)}
+  .lede{font-size:clamp(17px, 1.6vw, 20px); line-height:1.55; color:var(--ink-2); max-width:58ch; margin:0 0 30px}
+  .actions{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:26px}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    min-height:50px; padding:13px 22px; border-radius:999px;
+    font-weight:800; font-size:15px; text-decoration:none; border:1px solid transparent;
+    transition:transform .18s ease, background .18s ease, border-color .18s ease;
   }
-  .hero-fact{padding:13px 16px 13px 0; border-right:1px solid var(--line)}
-  .hero-fact + .hero-fact{padding-left:16px}
-  .hero-fact:last-child{border-right:0}
-  .hero-fact span{display:block; font-size:12px; line-height:1.3; color:var(--muted); margin-bottom:3px}
-  .hero-fact strong{display:block; font-size:15px; line-height:1.35; font-weight:700; color:var(--ink)}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--orange); color:#fff; box-shadow:0 10px 24px rgba(231,86,42,.24)}
+  .btn-primary:hover{background:var(--orange-dark)}
+  .btn-ghost{background:transparent; color:var(--ink); border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--ink)}
+  .hero-note{font-size:14px; color:var(--muted); max-width:52ch}
+  .hero-note strong{color:var(--ink)}
 
-  /* Lead log panel */
-  .lead-panel{
-    background:#fff; border:1px solid var(--line-strong); border-radius:6px;
-    box-shadow:0 18px 40px rgba(14,35,49,.09); overflow:hidden;
+  /* Hero visual: coded roof illustration with a holographic lead projection */
+  .holo-stage{
+    position:relative; max-width:500px; margin-left:auto; padding:16px 0 28px;
+    perspective:1200px; --tilt-x:0deg; --tilt-y:0deg;
   }
-  .panel-head{
-    display:flex; align-items:center; justify-content:space-between; gap:14px;
-    padding:15px 18px; border-bottom:1px solid var(--line); background:var(--surface);
+  .hero-visual{
+    margin:0; position:relative; overflow:hidden; border-radius:28px;
+    background:#0f1b17; border:1px solid rgba(19,32,27,.4);
+    box-shadow:0 30px 70px rgba(19,32,27,.28);
+    transform:rotateY(var(--tilt-y)) rotateX(var(--tilt-x));
+    transition:transform .2s ease-out; transform-style:preserve-3d;
   }
-  .panel-title{display:flex; align-items:center; gap:9px; font-size:14px; font-weight:700; color:var(--ink)}
-  .live-dot{width:8px; height:8px; border-radius:50%; background:var(--success); box-shadow:0 0 0 3px rgba(21,107,77,.12)}
-  .panel-meta{font-family:var(--mono); font-size:11.5px; color:var(--muted)}
-  .log{list-style:none; margin:0; padding:0}
-  .log-row{
-    display:grid; grid-template-columns:74px minmax(0,1fr) auto; gap:14px; align-items:start;
-    padding:15px 18px; border-bottom:1px solid var(--line);
+  .hero-visual::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(180deg, rgba(7,15,20,.06) 0%, rgba(7,15,20,0) 34%, rgba(7,15,20,.58) 100%);
   }
-  .log-row:last-child{border-bottom:0}
-  .log-time{font-family:var(--mono); font-size:11.5px; line-height:1.5; color:var(--muted); padding-top:2px}
-  .log-event{font-size:14px; font-weight:700; line-height:1.35; color:var(--ink)}
-  .log-detail{display:block; margin-top:3px; font-size:13.5px; line-height:1.45; color:var(--muted)}
-  .log-status{
-    display:inline-flex; align-items:center; min-height:24px; padding:3px 8px; border-radius:3px;
-    font-family:var(--mono); font-size:11px; font-weight:600; line-height:1.2; white-space:nowrap;
+  .hero-visual img{display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover}
+  .holo-beam{
+    position:absolute; left:11%; bottom:20px; width:78%; height:66%; z-index:2; pointer-events:none;
+    clip-path:polygon(22% 0, 78% 0, 100% 100%, 0 100%);
+    background:linear-gradient(180deg, rgba(151,233,255,0) 0%, rgba(151,233,255,.06) 38%, rgba(151,233,255,.2) 100%);
+    filter:blur(11px); mix-blend-mode:screen; opacity:.86;
   }
-  .status-sent{background:var(--alert-bg); color:var(--alert)}
-  .status-neutral{background:var(--brand-tint); color:var(--brand-dark)}
-  .status-booked{background:var(--success-bg); color:var(--success)}
-  .panel-foot{padding:13px 18px; border-top:1px solid var(--line); font-size:12.5px; line-height:1.5; color:var(--muted)}
+  .holo-rings{
+    position:absolute; left:58%; top:57%; width:160px; height:160px; z-index:3;
+    transform:translate(-50%,-50%); pointer-events:none;
+  }
+  .holo-rings span{
+    position:absolute; inset:0; border-radius:50%; border:1px solid rgba(176,240,255,.48);
+    box-shadow:0 0 18px rgba(108,219,255,.24); animation:holoPulse 4.8s ease-out infinite;
+  }
+  .holo-rings span:nth-child(2){animation-delay:1.6s}
+  .holo-rings span:nth-child(3){animation-delay:3.2s}
+  .holo-card{
+    position:absolute; left:-18px; bottom:36px; z-index:4; width:min(78%, 316px);
+    padding:16px 16px 14px; border-radius:18px; color:#eefbff; overflow:hidden;
+    background:linear-gradient(145deg, rgba(10,30,40,.86), rgba(11,24,31,.64));
+    border:1px solid rgba(188,242,255,.46);
+    box-shadow:0 24px 52px rgba(5,14,18,.4), 0 0 40px rgba(108,220,255,.24), inset 0 0 28px rgba(108,220,255,.08);
+    backdrop-filter:blur(14px) saturate(1.25); -webkit-backdrop-filter:blur(14px) saturate(1.25);
+    animation:holoFloat 5.5s ease-in-out infinite;
+  }
+  .holo-card::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(118deg, transparent 18%, rgba(255,255,255,.2) 43%, rgba(126,226,255,.16) 51%, transparent 70%);
+    transform:translateX(-130%); animation:holoSheen 6.8s ease-in-out infinite;
+  }
+  .holo-card::after{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.5; mix-blend-mode:screen;
+    background:repeating-linear-gradient(180deg, rgba(184,242,255,.08) 0 1px, transparent 1px 5px);
+  }
+  .holo-card > *{position:relative; z-index:1}
+  .holo-card-top{display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:11px; border-bottom:1px solid rgba(188,242,255,.22)}
+  .holo-kicker{display:inline-flex; align-items:center; gap:7px; font-size:10.5px; font-weight:800; letter-spacing:.11em; text-transform:uppercase; color:#b9f0ff}
+  .holo-kicker i{width:6px; height:6px; border-radius:50%; background:var(--lime); box-shadow:0 0 0 4px rgba(217,239,134,.14), 0 0 12px rgba(217,239,134,.8)}
+  .holo-time{font:600 12px/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color:var(--lime)}
+  .holo-screen{padding:9px 0 4px}
+  .holo-row{display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px dashed rgba(188,242,255,.14); font-size:11.5px; line-height:1.35}
+  .holo-row:last-child{border-bottom:0}
+  .holo-row span{flex:0 0 auto; font-size:9.5px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:rgba(213,245,255,.5)}
+  .holo-row b{font-weight:600; text-align:right; color:rgba(238,251,255,.92)}
+  .holo-row.holo-booked b{color:var(--lime)}
+  .holo-foot{margin:6px 0 0; padding-top:9px; border-top:1px solid rgba(188,242,255,.18); font-size:10.5px; line-height:1.45; color:rgba(213,245,255,.58)}
+  @keyframes holoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes holoSheen{0%,52%{transform:translateX(-130%)}78%,100%{transform:translateX(135%)}}
+  @keyframes holoPulse{0%{transform:scale(.55); opacity:.85}78%,100%{transform:scale(1.28); opacity:0}}
 
-  /* Sections */
-  .section{padding:74px 0}
+  /* Wide coded illustration band */
+  .field-band{padding:0 0 6px}
+  .field-band-frame{
+    position:relative; height:clamp(320px, 37vw, 432px); overflow:hidden; border-radius:28px;
+    background:#0d1915; border:1px solid rgba(19,32,27,.32); box-shadow:var(--shadow);
+  }
+  .field-band-frame > img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+  .field-band-frame::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(90deg, rgba(7,14,18,.92) 0%, rgba(7,14,18,.7) 34%, rgba(7,14,18,.16) 66%, rgba(7,14,18,.06) 100%);
+  }
+  .field-band-overlay{position:absolute; z-index:2; left:clamp(24px, 5vw, 58px); top:50%; transform:translateY(-50%); width:min(570px, 56%); color:#fff}
+  .field-band-kicker{margin:0 0 13px; font-size:12px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; color:var(--lime)}
+  .field-band h2{color:#fff; font-size:clamp(34px, 4.3vw, 56px); margin:0 0 15px; max-width:13ch}
+  .field-band-sub{max-width:40ch; margin:0; font-size:16px; line-height:1.55; color:rgba(255,255,255,.78)}
+  .field-band-holo{
+    position:absolute; z-index:2; right:24px; bottom:24px; display:flex; align-items:center; gap:10px;
+    padding:12px 15px; border-radius:999px; white-space:nowrap;
+    background:linear-gradient(135deg, rgba(10,28,38,.68), rgba(20,44,55,.34));
+    border:1px solid rgba(184,241,255,.5); color:#ecfbff;
+    box-shadow:0 0 30px rgba(105,215,255,.2), inset 0 0 18px rgba(105,215,255,.09);
+    backdrop-filter:blur(12px) saturate(1.2); -webkit-backdrop-filter:blur(12px) saturate(1.2);
+    font-size:11px; font-weight:800; letter-spacing:.1em;
+  }
+  .field-band-holo i{width:22px; height:1px; background:linear-gradient(90deg, rgba(188,241,255,.2), rgba(188,241,255,.95), rgba(188,241,255,.2)); box-shadow:0 0 10px rgba(120,220,255,.7)}
+  .field-band-holo span{text-shadow:0 0 12px rgba(130,225,255,.45)}
+
+  section{padding:78px 0}
   .section-rule{border-top:1px solid var(--line)}
-  .band{background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
-  .section-intro{max-width:760px; margin-bottom:34px}
-  h2{
-    margin:0 0 16px; font-family:var(--display); font-weight:700;
-    font-size:clamp(38px,4.4vw,58px); line-height:1.02; letter-spacing:-.005em; color:var(--ink);
+  .section-head{max-width:760px; margin-bottom:36px}
+  .kicker{font-size:12px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; color:var(--orange-dark); margin:0 0 12px}
+  h2{font-family:var(--display); font-weight:600; font-size:clamp(32px,4vw,52px); line-height:1.06; letter-spacing:-.02em; margin:0 0 16px}
+  .section-head p{font-size:17px; color:var(--ink-2); max-width:62ch; margin:0}
+
+  .problem-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:44px; align-items:start}
+  .equation{
+    background:var(--paper-2); border:1px solid var(--line); border-radius:var(--radius);
+    padding:28px; box-shadow:0 12px 34px rgba(19,32,27,.06);
   }
-  .section-intro p{max-width:62ch; margin:0; font-size:18px; line-height:1.55; color:var(--ink-soft)}
-  .two-col{display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:64px; align-items:start}
-  .copy p{max-width:56ch; margin:0 0 18px; font-size:17px; line-height:1.6; color:var(--ink-soft)}
-  .copy p:last-child{margin-bottom:0}
-  .copy strong{color:var(--ink)}
+  .equation-row{display:flex; align-items:center; gap:14px; padding:15px 0; border-bottom:1px dashed var(--line); font-weight:700}
+  .equation-row:last-child{border-bottom:0}
+  .equation-row .num{width:26px; height:26px; border-radius:50%; background:var(--ink); color:var(--lime); display:grid; place-items:center; font-size:12px; flex:0 0 auto}
+  .equation-row.result{color:var(--orange-dark); font-family:var(--display); font-size:22px; line-height:1.25}
+  .equation-row.result .num{background:var(--orange); color:#fff}
+  .problem-copy p{font-size:17px; color:var(--ink-2); margin:0 0 20px}
+  .problem-copy p:last-child{margin-bottom:0}
+  .problem-copy strong{color:var(--ink)}
 
-  /* Leak timeline */
-  .leak-list{border-top:2px solid var(--brand)}
-  .leak-row{
-    display:grid; grid-template-columns:96px minmax(150px,.7fr) minmax(0,1.3fr); gap:22px;
-    padding:19px 0; border-bottom:1px solid var(--line);
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; counter-reset:step}
+  .step{
+    background:var(--paper-2); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px; position:relative; min-height:218px;
   }
-  .leak-time{font-family:var(--mono); font-size:12px; line-height:1.5; color:var(--brand); padding-top:2px}
-  .leak-event{font-size:16px; line-height:1.4; font-weight:700; color:var(--ink)}
-  .leak-detail{font-size:15px; line-height:1.5; color:var(--muted)}
-  .leak-note{display:flex; gap:12px; align-items:flex-start; margin-top:22px; padding-top:18px; border-top:1px solid var(--line); font-size:15px; line-height:1.5; color:var(--ink-soft)}
-  .leak-note strong{color:var(--ink)}
-
-  /* Process */
-  .process-head{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.9fr); gap:44px; align-items:end; margin-bottom:36px}
-  .process-head h2{margin-bottom:0; max-width:17ch}
-  .process-head p{margin:0; font-size:17px; line-height:1.55; color:var(--ink-soft); max-width:48ch}
-  .process-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:28px}
-  .process-step{border-top:2px solid var(--ink); padding-top:17px}
-  .step-meta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
-  .step-num{font-family:var(--mono); font-size:12px; font-weight:600; color:var(--brand)}
-  .step-time{font-family:var(--mono); font-size:11.5px; color:var(--muted)}
-  .process-step h3{margin:0 0 9px; font-size:18px; line-height:1.3; font-weight:700; color:var(--ink)}
-  .process-step p{margin:0; font-size:14.5px; line-height:1.55; color:var(--muted)}
-
-  /* ROI calculator */
-  .roi-band{background:var(--brand-deep); color:#fff; padding:76px 0}
-  .roi-band h2{color:#fff; max-width:16ch}
-  .roi-intro{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.85fr); gap:44px; align-items:end; margin-bottom:34px}
-  .roi-intro p{margin:0; font-size:17px; line-height:1.55; color:#c9dbe7; max-width:50ch}
-  .calc-grid{display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr); gap:38px; align-items:start}
-  .calc-form{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 20px}
-  .field{display:flex; flex-direction:column}
-  .field-wide{grid-column:1 / -1}
-  .field label{display:flex; justify-content:space-between; gap:12px; margin-bottom:7px; font-size:13.5px; line-height:1.35; font-weight:600; color:#fff}
-  .field label span{font-family:var(--mono); font-size:11.5px; font-weight:500; color:#a9c3d3}
-  .field input{
-    width:100%; min-height:48px; padding:10px 12px; border:1px solid #8fa9ba; border-radius:3px;
-    background:#fff; color:var(--ink); font-family:var(--mono); font-size:15px; font-weight:600;
+  .step::before{
+    counter-increment:step; content:counter(step,decimal-leading-zero);
+    font-family:var(--display); font-size:38px; line-height:1; color:var(--orange); display:block; margin-bottom:14px;
   }
-  .field input:focus{outline:3px solid #e6b54a; outline-offset:2px; border-color:#fff}
-  .field small{display:block; margin-top:6px; color:#a9c3d3; font-size:12px; line-height:1.45}
-  .estimate{background:#fff; color:var(--ink); border-radius:4px; border-top:4px solid var(--alert); padding:24px}
-  .estimate-label{margin:0 0 10px; font-family:var(--mono); font-size:11.5px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.06em}
-  .estimate-total{margin:0; font-family:var(--display); font-size:clamp(46px,5vw,64px); line-height:1; font-weight:700; color:var(--ink); letter-spacing:-.01em; font-variant-numeric:tabular-nums}
-  .estimate-total-note{margin:7px 0 20px; font-size:13.5px; line-height:1.45; color:var(--muted)}
-  .estimate-rows{border-top:1px solid var(--line); margin:0; padding:0; list-style:none}
-  .estimate-rows li{display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:11px 0; border-bottom:1px solid var(--line); font-size:14px; line-height:1.4; color:var(--ink-soft)}
-  .estimate-rows b{font-family:var(--mono); font-size:13px; line-height:1.4; font-weight:600; color:var(--ink); white-space:nowrap}
-  .calc-note{margin:16px 0 0; font-size:12.5px; line-height:1.55; color:var(--muted)}
-  .calc-note strong{color:var(--ink)}
+  .step h3{font-size:17px; margin:0 0 8px; line-height:1.3}
+  .step p{font-size:14.5px; color:var(--muted); margin:0; line-height:1.5}
+  .timeline{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:28px; font-size:13px; font-weight:800; color:var(--ink-2)}
+  .timeline span{background:rgba(19,32,27,.06); padding:7px 12px; border-radius:999px}
+  .timeline b{color:var(--orange-dark)}
 
-  /* Pricing */
-  .pricing-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:44px}
-  .tier{border-top:3px solid var(--line-strong); padding-top:20px}
-  .tier.featured{border-top-color:var(--alert)}
-  .tier-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:8px}
-  .tier h3{margin:0; font-size:22px; line-height:1.2; font-weight:700; color:var(--ink)}
-  .tier-note{font-size:12.5px; line-height:1.35; font-weight:600; color:var(--muted)}
-  .tier.featured .tier-note{color:var(--alert)}
-  .tier-desc{margin:0 0 20px; min-height:48px; font-size:15px; line-height:1.55; color:var(--muted)}
-  .tier-price{display:flex; align-items:baseline; gap:10px; margin:0 0 6px}
-  .tier-price strong{font-family:var(--display); font-size:64px; line-height:.95; font-weight:700; color:var(--ink); letter-spacing:-.01em}
-  .tier-price span{font-size:13.5px; line-height:1.35; color:var(--muted)}
-  .tier-after{margin:0 0 20px; font-size:14px; line-height:1.5; font-weight:600; color:var(--ink-soft)}
-  .tier-list{list-style:none; margin:0 0 22px; padding:0; border-top:1px solid var(--line)}
-  .tier-list li{position:relative; padding:10px 0 10px 22px; border-bottom:1px solid var(--line); font-size:14.5px; line-height:1.5; color:var(--ink-soft)}
-  .tier-list li::before{content:""; position:absolute; left:0; top:16px; width:9px; height:5px; border-left:2px solid var(--success); border-bottom:2px solid var(--success); transform:rotate(-45deg)}
-  .tier-foot{margin:0; font-size:13px; line-height:1.55; color:var(--muted)}
-  .pricing-foot{margin:28px 0 0; padding-top:18px; border-top:1px solid var(--line); font-size:14px; line-height:1.55; color:var(--muted)}
-
-  /* Guarantee */
-  .guarantee{border-top:2px solid var(--ink); border-bottom:1px solid var(--line); padding:34px 0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.9fr); gap:44px; align-items:start}
-  .guarantee h2{margin:0; font-size:clamp(34px,3.8vw,48px); max-width:17ch}
-  .guarantee p{margin:0; font-size:15.5px; line-height:1.6; color:var(--ink-soft); max-width:52ch}
-
-  /* FAQ */
-  .faq-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 44px}
-  details{border-bottom:1px solid var(--line)}
-  details summary{
-    display:flex; align-items:flex-start; justify-content:space-between; gap:18px;
-    padding:18px 0; cursor:pointer; list-style:none; font-size:16px; line-height:1.4; font-weight:700; color:var(--ink);
+  .roi{background:var(--ink); color:#fff; border-radius:30px; padding:clamp(26px,4vw,52px); position:relative; overflow:hidden}
+  .roi::after{content:""; position:absolute; right:-90px; top:-90px; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle, rgba(217,239,134,.22), transparent 65%); pointer-events:none}
+  .roi .kicker{color:var(--lime)}
+  .roi h2{color:#fff; max-width:16ch}
+  .roi .section-head p{color:rgba(255,255,255,.7)}
+  .calc-grid{display:grid; grid-template-columns:.95fr 1.05fr; gap:34px; align-items:start; position:relative; z-index:1}
+  .field{margin:0 0 18px}
+  .field label{display:flex; justify-content:space-between; gap:10px; font-size:13px; font-weight:700; color:rgba(255,255,255,.78); margin-bottom:8px}
+  .field input[type="number"]{
+    width:100%; min-height:50px; border-radius:12px; border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.07); color:#fff; font:inherit; font-size:16px; font-weight:700; padding:10px 14px; outline:none;
   }
+  .field input[type="number"]:focus{border-color:var(--lime); box-shadow:0 0 0 3px rgba(217,239,134,.15)}
+  .field small{display:block; margin-top:6px; color:rgba(255,255,255,.48); font-size:12px}
+  .results{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.13); border-radius:20px; padding:22px}
+  .result-main{padding:0 0 18px; margin-bottom:18px; border-bottom:1px solid rgba(255,255,255,.12)}
+  .result-main span{display:block; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.55); font-weight:800; margin-bottom:6px}
+  .result-main strong{display:block; font-family:var(--display); font-size:clamp(40px,5vw,58px); line-height:1; color:var(--lime); font-weight:600; letter-spacing:-.03em}
+  .result-main small{display:block; margin-top:8px; color:rgba(255,255,255,.58); font-size:13px}
+  .result-list{display:grid; gap:12px}
+  .result-row{display:flex; align-items:baseline; justify-content:space-between; gap:16px; font-size:14px; color:rgba(255,255,255,.75)}
+  .result-row b{font-size:17px; color:#fff; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .calc-note{margin-top:18px; font-size:12.5px; color:rgba(255,255,255,.48); line-height:1.5}
+  .calc-note strong{color:rgba(255,255,255,.8)}
+
+  .pricing{display:grid; grid-template-columns:repeat(2,1fr); gap:20px}
+  .price-card{
+    background:var(--paper-2); border:1px solid var(--line); border-radius:24px; padding:30px;
+    display:flex; flex-direction:column; min-height:390px; box-shadow:0 14px 36px rgba(19,32,27,.07);
+  }
+  .price-card.featured{border-color:var(--orange); box-shadow:0 22px 50px rgba(231,86,42,.14); position:relative}
+  .badge{display:inline-flex; width:fit-content; background:var(--orange); color:#fff; font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; padding:6px 10px; border-radius:999px; margin-bottom:16px}
+  .price-card h3{font-family:var(--display); font-size:27px; line-height:1.1; margin:0 0 6px; font-weight:600}
+  .price-sub{font-size:14px; color:var(--muted); margin:0 0 22px}
+  .price{display:flex; align-items:flex-end; gap:8px; margin:0 0 6px}
+  .price strong{font-family:var(--display); font-size:56px; line-height:1; letter-spacing:-.03em; font-weight:600}
+  .price span{font-size:14px; color:var(--muted); padding-bottom:7px}
+  .price-after{font-size:13.5px; color:var(--ink-2); font-weight:700; margin:0 0 22px}
+  .price-card ul{list-style:none; margin:0 0 24px; padding:0; display:grid; gap:10px}
+  .price-card li{display:flex; gap:10px; font-size:14.5px; color:var(--ink-2)}
+  .price-card li::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--orange); margin-top:8px; flex:0 0 auto}
+  .price-foot{margin-top:auto; font-size:13px; color:var(--muted); border-top:1px solid var(--line); padding-top:16px}
+
+  .guarantee{
+    display:flex; align-items:center; justify-content:space-between; gap:28px;
+    background:var(--lime); border-radius:24px; padding:30px 34px; color:var(--ink);
+  }
+  .guarantee h2{font-size:clamp(26px,3vw,38px); margin:0; max-width:22ch}
+  .guarantee p{margin:0; max-width:48ch; font-size:15px; color:var(--ink-2)}
+
+  .faq-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px 28px}
+  details{background:var(--paper-2); border:1px solid var(--line); border-radius:16px; padding:0 20px}
+  details summary{cursor:pointer; list-style:none; padding:18px 30px 18px 0; font-weight:800; font-size:15.5px; position:relative}
   details summary::-webkit-details-marker{display:none}
-  details summary::after{content:"+"; flex:0 0 auto; font-family:var(--mono); font-size:17px; line-height:1.2; font-weight:500; color:var(--brand)}
+  details summary::after{content:"+"; position:absolute; right:0; top:16px; font-size:22px; line-height:1; color:var(--orange); font-weight:500}
   details[open] summary::after{content:"−"}
-  details p{margin:0 0 19px; padding-right:28px; font-size:14.5px; line-height:1.6; color:var(--muted)}
+  details p{margin:0 0 18px; font-size:14.5px; color:var(--muted); line-height:1.55}
 
-  /* Next step */
-  .next-band{background:var(--brand); color:#fff; padding:72px 0}
-  .next-grid{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr); gap:56px; align-items:center}
-  .next-band h2{color:#fff; max-width:16ch; font-size:clamp(40px,4.8vw,62px)}
-  .next-band p{max-width:50ch; margin:0 0 26px; font-size:17px; line-height:1.55; color:#dce9f1}
-  .contact-sheet{border-left:3px solid rgba(255,255,255,.7); padding:4px 0 4px 22px}
-  .contact-sheet .contact-label{display:block; margin:0 0 6px; font-family:var(--mono); font-size:11.5px; line-height:1.4; color:#bcd3e1}
-  .contact-sheet strong{display:block; margin:0 0 8px; font-family:var(--display); font-size:34px; line-height:1.05; font-weight:700; color:#fff}
-  .contact-sheet p{margin:0 0 10px; font-size:14.5px; line-height:1.55; color:#dce9f1; max-width:none}
-  .contact-sheet a{color:#fff; font-weight:700}
-  .placeholder{background:rgba(255,255,255,.16); border-radius:2px; padding:0 4px}
+  .next{background:var(--orange); color:#fff; border-radius:30px; padding:clamp(28px,4vw,54px); display:grid; grid-template-columns:1.15fr .85fr; gap:40px; align-items:center}
+  .next h2{color:#fff; font-size:clamp(34px,4.5vw,56px); max-width:15ch}
+  .next p{color:rgba(255,255,255,.85); font-size:16.5px; max-width:52ch; margin:0 0 24px}
+  .next .btn-primary{background:var(--ink); color:#fff; box-shadow:none}
+  .next .btn-primary:hover{background:#0b1511}
+  .contact-card{background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); border-radius:22px; padding:26px}
+  .contact-card span{display:block; font-size:11px; text-transform:uppercase; letter-spacing:.12em; font-weight:800; color:rgba(255,255,255,.65); margin-bottom:8px}
+  .contact-card strong{display:block; font-family:var(--display); font-size:30px; line-height:1.1; margin-bottom:12px; font-weight:600}
+  .contact-card p{font-size:14.5px; color:rgba(255,255,255,.8); margin:0 0 10px}
+  .contact-line{display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; color:#fff; margin-top:8px}
+  .contact-line a{text-decoration:none; border-bottom:1px solid rgba(255,255,255,.4)}
+  .placeholder{opacity:.92; background:rgba(0,0,0,.1); border-radius:5px; padding:1px 5px}
+  footer{padding:28px 0 42px; font-size:12.5px; color:var(--muted); line-height:1.6}
+  footer .wrap{display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap}
+  footer p{margin:0; max-width:72ch}
 
-  footer{padding:24px 0 36px; background:#fff; color:var(--muted); font-size:12.5px; line-height:1.6}
-  .footer-inner{display:flex; justify-content:space-between; gap:28px; flex-wrap:wrap}
-  .footer-inner p{margin:0; max-width:78ch}
-  .footer-inner p:last-child{white-space:nowrap}
-
-  @media (max-width:1000px){
-    .hero-grid{grid-template-columns:1fr; gap:38px}
-    .lead-panel{max-width:620px}
-    .two-col{grid-template-columns:1fr; gap:34px}
-    .process-head,.roi-intro{grid-template-columns:1fr; gap:18px}
-    .process-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 24px}
-    .calc-grid{grid-template-columns:1fr; gap:30px}
-    .pricing-grid{gap:30px}
-    .guarantee{grid-template-columns:1fr; gap:18px}
-    .next-grid{grid-template-columns:1fr; gap:30px}
-    .next-band h2{max-width:18ch}
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr; gap:36px; padding:54px 0 64px}
+    .holo-stage{margin:0; max-width:560px}
+    .problem-grid,.calc-grid,.next{grid-template-columns:1fr}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .pricing{grid-template-columns:1fr}
+    .guarantee{align-items:flex-start; flex-direction:column}
+    .field-band-overlay{width:62%}
   }
-  @media (max-width:760px){
-    .wrap{width:min(var(--measure), calc(100% - 32px))}
-    .markets{display:none}
-    .brand-sub{display:none}
-    .brand-name{font-size:21px}
-    .topbar-inner{min-height:64px; gap:12px}
-    .topbar .btn{padding:9px 12px; font-size:13px}
-    .topbar .btn svg{width:16px; height:16px}
-    .hero{padding:44px 0 54px}
-    h1{font-size:clamp(48px,13vw,66px); max-width:12ch}
-    .hero-facts{grid-template-columns:1fr; border-bottom:0}
-    .hero-fact{border-right:0; border-bottom:1px solid var(--line); padding:11px 0}
-    .hero-fact + .hero-fact{padding-left:0}
-    .section{padding:54px 0}
-    .band{padding:54px 0}
-    .roi-band,.next-band{padding:54px 0}
-    .leak-row{grid-template-columns:80px 1fr; gap:10px 16px}
-    .leak-detail{grid-column:2}
-    .log-row{grid-template-columns:70px minmax(0,1fr); gap:8px 12px}
-    .log-status{grid-column:2; justify-self:start; margin-top:5px}
-    .pricing-grid{grid-template-columns:1fr; gap:34px}
-    .tier-desc{min-height:0}
-    .faq-grid{grid-template-columns:1fr}
-    .calc-grid{grid-template-columns:1fr}
-    .calc-form{grid-template-columns:1fr}
-    .field-wide{grid-column:auto}
-    .estimate{padding:20px}
-    .footer-inner{display:block}
-    .footer-inner p:last-child{margin-top:12px; white-space:normal}
-  }
-  @media (max-width:430px){
-    .hero-actions{flex-direction:column}
-    .hero-actions .btn{width:100%}
-    .process-grid{grid-template-columns:1fr}
-    .topbar .btn span{display:none}
-    .topbar .btn{padding:9px 10px}
-    .topbar .btn svg{width:18px; height:18px}
-    .brand-name{font-size:19px}
+  @media (max-width:600px){
+    .wrap{width:min(100% - 28px, 1120px)}
+    .topbar{padding:16px 0}
+    .top-meta{display:none}
+    .steps,.faq-grid{grid-template-columns:1fr}
+    .step{min-height:0}
+    .btn{width:100%}
+    .actions{flex-direction:column}
+    section{padding:56px 0}
+    .hero{padding-top:44px}
+    .holo-card{left:10px; bottom:24px; width:min(82%, 300px); padding:13px 13px 12px}
+    .holo-rings{width:120px; height:120px}
+    .field-band-frame{height:440px; border-radius:22px}
+    .field-band-frame > img{object-position:68% center}
+    .field-band-frame::after{background:linear-gradient(180deg, rgba(7,14,18,.88) 0%, rgba(7,14,18,.6) 46%, rgba(7,14,18,.2) 100%)}
+    .field-band-overlay{left:22px; right:22px; top:26px; width:auto; transform:none}
+    .field-band h2{font-size:clamp(34px, 10vw, 44px)}
+    .field-band-sub{font-size:14.5px; max-width:34ch}
+    .field-band-holo{left:22px; right:auto; bottom:20px; gap:8px; padding:10px 12px; font-size:10px; border-radius:16px; flex-wrap:wrap}
+    .field-band-holo i{width:16px}
+    .next{padding:26px 20px}
+    .roi{padding:26px 20px; border-radius:22px}
+    .result-row{font-size:13px}
+    .contact-card{padding:20px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    *{transition:none !important}
+    .holo-card{animation:none}
+    .holo-card::before{display:none}
+    .holo-rings span{animation:none; opacity:.4}
+    .holo-rings span:nth-child(2){transform:scale(.78)}
+    .holo-rings span:nth-child(3){transform:scale(.56)}
+    .hero-visual{transform:none; transition:none}
   }
   @media print{
-    :root{--surface:#fff; --brand-tint:#fff}
-    body{font-size:10.5pt; background:#fff}
+    :root{--paper:#fff; --paper-2:#fff}
+    body{background:#fff; font-size:11pt; -webkit-print-color-adjust:exact; print-color-adjust:exact}
     .wrap{width:100%; max-width:none}
-    .topbar{padding:0}
-    .topbar .btn,.hero-actions,.next-band .btn{display:none}
-    .hero{padding:24px 0 30px}
-    h1{font-size:40pt}
-    .section,.band,.roi-band,.next-band{padding:26px 0}
-    .band,.roi-band,.next-band{background:#fff !important; color:var(--ink) !important; border-top:1px solid #aaa; border-bottom:1px solid #aaa}
-    .roi-band h2,.next-band h2,.roi-band p,.roi-band .field label,.roi-band .field span,.roi-band .field small,.roi-band .roi-intro p,.next-band p,.next-band .contact-sheet a,.next-band .contact-sheet p{color:var(--ink) !important}
-    .roi-band .field input{border-color:#777}
-    .estimate,.lead-panel{box-shadow:none}
-    .contact-sheet{border-left-color:#777}
-    details p{display:block}
+    .topbar{padding:0 0 12px}
+    .hero{padding:28px 0 30px; gap:28px}
+    h1{font-size:36pt}
+    section{padding:30px 0}
+    .btn{box-shadow:none}
+    .hero-visual,.field-band-frame{box-shadow:none}
+    .holo-card{animation:none}
+    .holo-card::before,.holo-rings span{animation:none; display:none}
+    .price-card,.step,.equation{box-shadow:none}
+    .roi,.next{border-radius:16px}
     details{break-inside:avoid}
+    details p{display:block}
     @page{margin:14mm}
   }
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
 
-<header class="topbar">
-  <div class="wrap topbar-inner">
-    <a class="brand" href="#main" aria-label="Lead Recovery System home">
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13L16 4l13 9"/><path d="M8 21v-6h16v6"/><path d="M13 21v-4h6v4"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l4 16h8l4-16"/><path d="M8.5 12h7"/></svg>
       </span>
-      <span>
-        <span class="brand-name">Lead Recovery System</span>
-        <span class="brand-sub">For roofing and restoration contractors</span>
-      </span>
-    </a>
-    <div class="top-actions">
-      <div class="markets">United States, Canada,<br>Netherlands and Australia</div>
-      <a class="btn btn-primary" href="#roi" data-run-numbers aria-label="Run Your Numbers">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 7h8"/><path d="M8.5 12h1"/><path d="M14.5 12h1"/><path d="M8.5 16.5h1"/><path d="M14.5 16.5h1"/><path d="M12 12v4.5"/></svg>
-        <span>Run Your Numbers</span>
-      </a>
+      <span>Lead Recovery System</span>
     </div>
-  </div>
-</header>
+    <div class="top-meta">For roofing &amp; restoration contractors<br>Built by DEDEBOYOFFICIAL</div>
+  </header>
 
-<main id="main">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
       <div>
-        <p class="audience">For roofing and restoration contractors</p>
-        <h1 id="hero-title">A paid lead should never sit in voicemail.</h1>
+        <p class="eyebrow">For roofing and restoration contractors</p>
+        <h1 id="hero-title">When a lead calls and nobody answers, do they ever <em>hear back?</em></h1>
         <p class="lede">A 60-second lead recovery system for companies that pay for leads. Every missed call and after-hours form gets a text back, a few qualifying questions, and a booking link. You keep your number.</p>
-        <div class="hero-actions">
+        <div class="actions">
           <a class="btn btn-primary" href="#roi" data-run-numbers>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><rect x="8" y="6" width="8" height="4"/><path d="M8.5 13h1"/><path d="M14.5 13h1"/><path d="M8.5 17h1"/><path d="M14.5 17h1"/></svg>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><rect x="8" y="6" width="8" height="4"/><path d="M8.5 13h1"/><path d="M14.5 13h1"/><path d="M8.5 17h1"/><path d="M14.5 17h1"/></svg>
             Run Your Numbers
           </a>
-          <a class="btn btn-secondary" href="#how">See how it works</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
         </div>
-        <div class="hero-facts" aria-label="Offer summary">
-          <div class="hero-fact"><span>Founding clients</span><strong>$7,500, first two</strong></div>
-          <div class="hero-fact"><span>Standard build</span><strong>$12,500</strong></div>
-          <div class="hero-fact"><span>Time to live</span><strong>7 business days</strong></div>
-        </div>
+        <p class="hero-note"><strong>Founding-client price: $7,500 for the first two clients.</strong> Standard setup is $12,500 after that. Live in 7 business days after onboarding, or the setup fee is refunded.</p>
       </div>
 
-      <aside class="lead-panel" aria-label="Example lead recovery log">
-        <div class="panel-head">
-          <div class="panel-title"><span class="live-dot" aria-hidden="true"></span>Lead log</div>
-          <div class="panel-meta">Sample / Tuesday</div>
+      <aside class="holo-stage" aria-label="Illustration of a missed call becoming a booked estimate">
+        <figure class="hero-visual">
+          <img src="assets/roof-dusk.svg" alt="Illustration of a roofing contractor on a shingle roof at dusk, looking at a glowing phone" width="900" height="1100">
+        </figure>
+        <div class="holo-beam" aria-hidden="true"></div>
+        <div class="holo-rings" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="holo-card">
+          <div class="holo-card-top">
+            <span class="holo-kicker"><i></i> Lead recovered</span>
+            <span class="holo-time">00:38</span>
+          </div>
+          <div class="holo-screen">
+            <div class="holo-row"><span>Missed call</span><b>New lead · crew on a roof</b></div>
+            <div class="holo-row"><span>Text sent</span><b>“Sorry we missed your call…”</b></div>
+            <div class="holo-row"><span>Qualified</span><b>Repair · 14 Oak Ridge Rd</b></div>
+            <div class="holo-row holo-booked"><span>Booked</span><b>Tuesday · 8:30 AM</b></div>
+          </div>
+          <p class="holo-foot">Example lead flow. Your messages, questions and calendar are configured on your accounts and approved before launch.</p>
         </div>
-        <ol class="log">
-          <li class="log-row">
-            <span class="log-time">4:12:04 PM</span>
-            <span><span class="log-event">Missed call</span><span class="log-detail">New lead. Crew is on a roof and the office is on another line.</span></span>
-            <span class="log-status status-sent">Text sent in 0:38</span>
-          </li>
-          <li class="log-row">
-            <span class="log-time">4:12:42 PM</span>
-            <span><span class="log-event">Lead replied</span><span class="log-detail">“Water is coming through the flashing over the garage.”</span></span>
-            <span class="log-status status-neutral">Conversation</span>
-          </li>
-          <li class="log-row">
-            <span class="log-time">4:13:10 PM</span>
-            <span><span class="log-event">Qualified</span><span class="log-detail">Repair. 14 Oak Ridge Rd. Wants someone out as soon as possible.</span></span>
-            <span class="log-status status-neutral">3 answers</span>
-          </li>
-          <li class="log-row">
-            <span class="log-time">4:13:35 PM</span>
-            <span><span class="log-event">Estimate booked</span><span class="log-detail">Tuesday at 8:30 AM. Owner alerted and added to the calendar.</span></span>
-            <span class="log-status status-booked">On calendar</span>
-          </li>
-        </ol>
-        <p class="panel-foot">Example conversation for illustration. Your messages, questions and booking flow are configured on your accounts and approved before launch.</p>
       </aside>
-    </div>
-  </section>
+    </section>
 
-  <section class="section section-rule" aria-labelledby="leak-title">
-    <div class="wrap">
-      <div class="section-intro">
-        <h2 id="leak-title">You are not short on leads. You are short on follow-up.</h2>
+    <section class="section-rule" aria-labelledby="problem-title">
+      <div class="section-head">
+        <p class="kicker">Where the money leaks</p>
+        <h2 id="problem-title">The leak is rarely the ads.</h2>
         <p>You paid for the click. You paid for the lead. Then the phone rang out while your crew was on a roof, and the lead called the next company on the list.</p>
       </div>
-      <div class="two-col">
-        <div class="copy">
+      <div class="problem-grid">
+        <div class="equation" aria-label="The missed lead equation">
+          <div class="equation-row"><span class="num">1</span><span>A paid lead calls while your crew is on a job.</span></div>
+          <div class="equation-row"><span class="num">2</span><span>The call rolls to voicemail or rings out.</span></div>
+          <div class="equation-row"><span class="num">3</span><span>Nobody texts back for an hour, or ever.</span></div>
+          <div class="equation-row result"><span class="num">=</span><span>Your ad budget paid for a competitor's estimate.</span></div>
+        </div>
+        <div class="problem-copy">
           <p>Most contractors do not have a lead problem. They have a <strong>response and follow-up problem</strong> hiding inside their lead flow.</p>
           <p>The office answers what it can. After 5 pm, on weekends, and when everyone is on a job, the phone is a net with holes in it. Form leads sit in an inbox until the next morning.</p>
-          <p>The fix does not require a new receptionist, a new phone number, or a new website. It needs a system that responds in under 60 seconds, qualifies the lead, books the estimate, and keeps following up.</p>
-        </div>
-        <div>
-          <div class="leak-list" aria-label="What happens to a missed lead">
-            <div class="leak-row">
-              <span class="leak-time">12:14 PM</span>
-              <span class="leak-event">Call rings out</span>
-              <span class="leak-detail">Your crew is on a roof. The office is on another line. The call rolls to voicemail.</span>
-            </div>
-            <div class="leak-row">
-              <span class="leak-time">12:16 PM</span>
-              <span class="leak-event">Lead calls the next company</span>
-              <span class="leak-detail">They are still on Google. Your ad paid for the click that brought them there.</span>
-            </div>
-            <div class="leak-row">
-              <span class="leak-time">Next morning</span>
-              <span class="leak-event">Your office calls back</span>
-              <span class="leak-detail">The estimate is already on someone else’s calendar.</span>
-            </div>
-          </div>
-          <p class="leak-note"><strong>The leak is in the handoff.</strong> The system closes it without adding work to your office.</p>
+          <p>The fix does not require a new receptionist, a new phone number, or a new website. It requires a system that responds in under 60 seconds, qualifies the lead, books the estimate, and keeps following up.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="band" id="how" aria-labelledby="how-title">
-    <div class="wrap">
-      <div class="process-head">
-        <h2 id="how-title">From missed call to booked estimate.</h2>
-        <p>Four steps, all on your existing phone number and calendar. You approve every message before launch.</p>
+    <section class="field-band" aria-labelledby="field-title">
+      <div class="wrap">
+        <div class="field-band-frame">
+          <img src="assets/roof-crew-wide.svg" alt="Illustration of a roofing crew working on a tarped roof at dusk" width="1600" height="700">
+          <div class="field-band-overlay">
+            <p class="field-band-kicker">Built for the job site</p>
+            <h2 id="field-title">The lead does not wait for the crew to come down.</h2>
+            <p class="field-band-sub">60-second response. 14 days of follow-up. One less thing for the office to chase.</p>
+          </div>
+          <div class="field-band-holo" aria-hidden="true">
+            <span>MISSED CALL</span><i></i><span>TEXT SENT</span><i></i><span>BOOKED</span>
+          </div>
+        </div>
       </div>
-      <div class="process-grid">
-        <article class="process-step">
-          <div class="step-meta"><span class="step-num">01</span><span class="step-time">0 sec</span></div>
-          <h3>Lead comes in</h3>
-          <p>A call rings out, or a form arrives from your website or Facebook page. The system catches the event.</p>
+    </section>
+
+    <section class="section-rule" id="how" aria-labelledby="how-title">
+      <div class="section-head">
+        <p class="kicker">How it works</p>
+        <h2 id="how-title">From ring-out to booked estimate in four steps.</h2>
+        <p>Everything runs on your existing phone number and calendar. You approve the messages before launch, and you own the accounts and the lead data.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>Missed call or form lead comes in</h3>
+          <p>A call rings out, or a website or Facebook form arrives. The system catches the event and starts the response.</p>
         </article>
-        <article class="process-step">
-          <div class="step-meta"><span class="step-num">02</span><span class="step-time">under 60 sec</span></div>
-          <h3>Text back</h3>
-          <p>The lead gets a short text from your business. No app download, no hold music, no waiting until morning.</p>
+        <article class="step">
+          <h3>Text back inside 60 seconds</h3>
+          <p>The lead gets a short, human-sounding text from your business. No app download, no hold music, no waiting until morning.</p>
         </article>
-        <article class="process-step">
-          <div class="step-meta"><span class="step-num">03</span><span class="step-time">about 3 min</span></div>
+        <article class="step">
           <h3>Qualify and book</h3>
-          <p>Three to five questions capture service, location, urgency and fit. Qualified leads get your calendar link or a handoff to the office.</p>
+          <p>Three to five quick questions capture the service, location, urgency, and fit. Qualified leads get your booking link or a direct handoff to the office.</p>
         </article>
-        <article class="process-step">
-          <div class="step-meta"><span class="step-num">04</span><span class="step-time">days 1–14</span></div>
-          <h3>Follow up</h3>
-          <p>Five touches across text and email. The sequence stops the moment they book, reply or opt out.</p>
+        <article class="step">
+          <h3>Follow up for 14 days</h3>
+          <p>Leads who do not book get five touches across text and email. The sequence stops the moment they reply, book, or opt out.</p>
         </article>
       </div>
-    </div>
-  </section>
-
-  <section class="roi-band" id="roi" aria-labelledby="roi-title">
-    <div class="wrap">
-      <div class="roi-intro">
-        <h2 id="roi-title">What are missed leads costing you?</h2>
-        <p>Use your own numbers. The defaults are an example, not a claim about your results.</p>
+      <div class="timeline" aria-label="Response timeline">
+        <span>0 sec <b>lead raises a hand</b></span>
+        <span>≤60 sec <b>text back</b></span>
+        <span>≈3 min <b>qualified</b></span>
+        <span>Day 1–14 <b>five follow-ups</b></span>
       </div>
-      <div class="calc-grid">
-        <form class="calc-form" id="roi-form" onsubmit="return false">
-          <div class="field">
-            <label for="leads">Inbound leads per month <span>LEADS</span></label>
-            <input id="leads" type="number" inputmode="numeric" min="1" max="100000" step="1" value="80">
-            <small>Calls plus form leads from all sources.</small>
-          </div>
-          <div class="field">
-            <label for="missed">Unanswered or after-hours <span>PERCENT</span></label>
-            <input id="missed" type="number" inputmode="decimal" min="0" max="100" step="1" value="25">
-            <small>Leads that do not get a timely response today.</small>
-          </div>
-          <div class="field">
-            <label for="close">Close rate on answered leads <span>PERCENT</span></label>
-            <input id="close" type="number" inputmode="decimal" min="0" max="100" step="1" value="25">
-            <small>Answered leads that become jobs.</small>
-          </div>
-          <div class="field">
-            <label for="job">Average job value <span>USD</span></label>
-            <input id="job" type="number" inputmode="numeric" min="0" step="100" value="9000">
-            <small>Revenue per won job, not profit.</small>
-          </div>
-          <div class="field field-wide">
-            <label for="recovery">Share of missed leads the system recovers <span>PERCENT</span></label>
-            <input id="recovery" type="number" inputmode="decimal" min="0" max="100" step="1" value="20">
-            <small>A conservative test range is 10% to 30%. This is an estimate, not a promise.</small>
-          </div>
-        </form>
+    </section>
 
-        <div class="estimate" aria-live="polite">
-          <p class="estimate-label">Estimated recovery</p>
-          <p class="estimate-total" id="out-recovered">$9,000</p>
-          <p class="estimate-total-note">per month at the inputs on the left</p>
-          <ul class="estimate-rows">
-            <li><span>Closed jobs lost to missed leads</span><b id="out-lost-jobs">5.0 / mo</b></li>
-            <li><span>Revenue lost to missed leads</span><b id="out-lost-revenue">$45,000 / mo</b></li>
-            <li><span>Recovered jobs</span><b id="out-recovered-jobs">1.0 / mo</b></li>
-            <li><span>Setup fee payback at this run rate</span><b id="out-payback">1.4 months</b></li>
-            <li><span>Recovered jobs needed to cover $12,500</span><b id="out-jobs-cover">2 jobs</b></li>
-          </ul>
-          <p class="calc-note"><strong>How the estimate works:</strong> missed leads are multiplied by the close rate, job value and recovery share. Repeat business, referrals and profit margin are not included. Treat the output as a rough planning estimate.</p>
+    <section aria-labelledby="roi-title">
+      <div class="roi" id="roi">
+        <div class="section-head">
+          <p class="kicker">Run your numbers</p>
+          <h2 id="roi-title">What are missed leads costing you?</h2>
+          <p>Change the inputs to match your business. The default numbers are an example, not a claim about your results.</p>
+        </div>
+        <div class="calc-grid">
+          <form class="calc-form" id="roi-form" onsubmit="return false">
+            <div class="field">
+              <label for="leads">Inbound leads per month</label>
+              <input id="leads" type="number" min="1" max="100000" step="1" value="80">
+              <small>Calls plus form leads from all sources.</small>
+            </div>
+            <div class="field">
+              <label for="missed">Share that go unanswered or after-hours</label>
+              <input id="missed" type="number" min="0" max="100" step="1" value="25">
+              <small>Percent of leads that do not get a timely response today.</small>
+            </div>
+            <div class="field">
+              <label for="close">Close rate on leads you do answer</label>
+              <input id="close" type="number" min="0" max="100" step="1" value="25">
+              <small>Percent of answered leads that become jobs.</small>
+            </div>
+            <div class="field">
+              <label for="job">Average job value</label>
+              <input id="job" type="number" min="0" step="100" value="9000">
+              <small>Revenue per won job, not profit.</small>
+            </div>
+            <div class="field">
+              <label for="recovery">Share of missed leads the system recovers</label>
+              <input id="recovery" type="number" min="0" max="100" step="1" value="20">
+              <small>A conservative assumption: 10–30% is a reasonable test range. This is an estimate, not a promise.</small>
+            </div>
+          </form>
+          <div class="results" aria-live="polite">
+            <div class="result-main">
+              <span>Estimated recovered revenue</span>
+              <strong id="out-recovered">$9,000</strong>
+              <small>per month at the inputs on the left</small>
+            </div>
+            <div class="result-list">
+              <div class="result-row"><span>Closed jobs lost to missed leads</span><b id="out-lost-jobs">5.0 / mo</b></div>
+              <div class="result-row"><span>Revenue lost to missed leads</span><b id="out-lost-revenue">$45,000 / mo</b></div>
+              <div class="result-row"><span>Recovered jobs</span><b id="out-recovered-jobs">1.0 / mo</b></div>
+              <div class="result-row"><span>Setup fee payback at this run rate</span><b id="out-payback">1.4 months</b></div>
+              <div class="result-row"><span>Recovered jobs needed to cover $12,500</span><b id="out-jobs-cover">2 jobs</b></div>
+            </div>
+            <p class="calc-note"><strong>How the estimate works:</strong> unused leads are multiplied by the close rate, job value, and recovery share. It does not include repeat business, referrals, or profit margin. Use your own numbers and treat the output as a rough planning estimate.</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" aria-labelledby="pricing-title">
-    <div class="wrap">
-      <div class="section-intro">
+    <section class="section-rule" aria-labelledby="pricing-title">
+      <div class="section-head">
+        <p class="kicker">Investment</p>
         <h2 id="pricing-title">One setup fee. One week to live.</h2>
         <p>The setup fee covers the build, launch, testing, training, and the first 30 days of monitoring. You pay third-party tools directly at cost, so you own them and can keep them if we stop working together.</p>
       </div>
-      <div class="pricing-grid">
-        <article class="tier featured">
-          <div class="tier-head"><h3>Founding client</h3><span class="tier-note">2 slots</span></div>
-          <p class="tier-desc">For the first two clients in this niche. Same build, in exchange for a testimonial, a short case-study interview after launch, and one referral introduction.</p>
-          <p class="tier-price"><strong>$7,500</strong><span>setup, paid in full</span></p>
-          <p class="tier-after">Includes first 30 days. Then $1,000 per month for optional monitoring and changes.</p>
-          <ul class="tier-list">
+      <div class="pricing">
+        <article class="price-card featured">
+          <span class="badge">2 slots only</span>
+          <h3>Founding client</h3>
+          <p class="price-sub">For the first two clients in this niche. Same build, in exchange for a testimonial, a short case-study interview after launch, and one referral introduction.</p>
+          <p class="price"><strong>$7,500</strong><span>setup, paid in full</span></p>
+          <p class="price-after">Includes first 30 days. Then $1,000/month if you want ongoing monitoring and changes.</p>
+          <ul>
             <li>Missed-call text-back and instant form response</li>
-            <li>Qualification flow, booking link and owner alerts</li>
+            <li>Qualification flow, booking link, and owner alerts</li>
             <li>Five follow-ups over 14 days</li>
             <li>Launch tests and team walkthrough</li>
             <li>Live in 7 business days after onboarding, or setup fee refunded</li>
           </ul>
-          <p class="tier-foot">No long-term contract. Cancel ongoing support with 14 days’ notice.</p>
+          <p class="price-foot">No long-term contract. Cancel ongoing support with 14 days' notice.</p>
         </article>
-        <article class="tier">
-          <div class="tier-head"><h3>Standard build</h3><span class="tier-note">Client 3 onward</span></div>
-          <p class="tier-desc">Same system at the standard price. Multi-location or multi-workflow scopes are quoted separately.</p>
-          <p class="tier-price"><strong>$12,500</strong><span>setup, paid in full</span></p>
-          <p class="tier-after">Includes first 30 days. Then $1,000 per month for optional monitoring and changes.</p>
-          <ul class="tier-list">
+        <article class="price-card">
+          <span class="badge" style="background:var(--ink); color:var(--lime)">Standard</span>
+          <h3>Revenue recovery build</h3>
+          <p class="price-sub">For client three onward. Same system, standard price. Multi-location or multi-workflow scopes are quoted separately.</p>
+          <p class="price"><strong>$12,500</strong><span>setup, paid in full</span></p>
+          <p class="price-after">Includes first 30 days. Then $1,000/month if you want ongoing monitoring and changes.</p>
+          <ul>
             <li>Everything in the founding build</li>
             <li>One 45-minute kickoff and one review call</li>
             <li>30 days of monitoring and a weekly one-page report</li>
             <li>Lead log in your CRM or a shared sheet</li>
             <li>Live in 7 business days after onboarding, or setup fee refunded</li>
           </ul>
-          <p class="tier-foot">Third-party software and messaging fees are paid by you directly at cost.</p>
+          <p class="price-foot">Third-party software and messaging fees are paid by you directly at cost.</p>
         </article>
       </div>
-      <p class="pricing-foot">Multi-location or multi-workflow build: from $18,000. All prices in USD. Third-party software and messaging fees are paid by the client directly at cost.</p>
-    </div>
-  </section>
+    </section>
 
-  <section aria-label="Delivery guarantee">
-    <div class="wrap">
+    <section aria-label="Delivery guarantee">
       <div class="guarantee">
         <h2>Live in 7 business days, or your setup fee back.</h2>
-        <p>The clock starts when your onboarding form is complete and access to your phone, calendar and lead forms is working. If the agreed system is not tested and live by then, the setup fee is refunded. This covers delivery, not lead volume or revenue.</p>
+        <p>The 7-business-day clock starts when your onboarding form is complete and access to your phone, calendar, and lead forms is working. If the agreed system is not tested and live by then, I refund the setup fee. This covers delivery, not lead volume or revenue.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" aria-labelledby="faq-title">
-    <div class="wrap">
-      <div class="section-intro">
-        <h2 id="faq-title">Questions buyers usually ask.</h2>
+    <section class="section-rule" aria-labelledby="faq-title">
+      <div class="section-head">
+        <p class="kicker">Questions buyers will ask</p>
+        <h2 id="faq-title">The short answers.</h2>
       </div>
       <div class="faq-grid">
         <details open>
@@ -593,19 +580,19 @@
         </details>
         <details>
           <summary>Do we have to change our phone number?</summary>
-          <p>No. The system can work with your existing business number through call forwarding or your phone provider’s missed-call notifications. If you run paid ads, we can also set up a tracking number for those campaigns.</p>
+          <p>No. The system can work with your existing business number through call forwarding or your phone provider's missed-call notifications. If you run paid ads, we can also set up a tracking number for those campaigns.</p>
         </details>
         <details>
           <summary>What software do we need, and who pays for it?</summary>
-          <p>You own and pay for the accounts directly. If you already have a CRM with workflows and SMS, we configure it. If not, we set up a platform that includes missed-call text-back, workflows and a calendar. Expect roughly $100 to $300 per month for the platform depending on the plan, plus normal messaging fees. You keep the account and the data.</p>
+          <p>You own and pay for the accounts directly. If you already have a CRM with workflows and SMS, we configure it. If not, we set up a platform that includes missed-call text-back, workflows, and a calendar. Expect roughly $100–$300 per month for the platform depending on the plan, plus normal messaging fees. You keep the account and the data.</p>
         </details>
         <details>
           <summary>How long does it take, and how much of our time does it need?</summary>
-          <p>About seven business days from completed onboarding. You need one 45-minute kickoff call, access to your phone, calendar and lead forms, and quick approval of the messages. Most of the work is done for you.</p>
+          <p>About seven business days from completed onboarding. You need one 45-minute kickoff call, access to your phone, calendar, and lead forms, and quick approval of the messages. Most of the work is done for you.</p>
         </details>
         <details>
           <summary>Is this an AI chatbot?</summary>
-          <p>The core system is automated text-back, short qualification questions, booking and follow-up. You approve every message. Optional AI replies can answer common questions or summarize conversations, but the offer does not depend on them.</p>
+          <p>The core system is automated text-back, short qualification questions, booking, and follow-up. You approve every message. Optional AI replies can answer common questions or summarize conversations, but the offer does not depend on them.</p>
         </details>
         <details>
           <summary>What about consent, opt-outs, and messaging rules?</summary>
@@ -613,43 +600,44 @@
         </details>
         <details>
           <summary>What happens after the first 30 days?</summary>
-          <p>You can keep the system running on your own or keep me on for $1,000 per month. That covers monitoring, message and workflow changes, and a monthly one-page report. Cancel with 14 days’ notice.</p>
+          <p>You can keep the system running on your own or keep me on for $1,000 per month. That covers monitoring, message and workflow changes, and a monthly one-page report. Cancel with 14 days' notice.</p>
         </details>
         <details>
           <summary>Do you guarantee more booked jobs?</summary>
-          <p>No. I guarantee the system is delivered and live within seven business days after onboarding, or you get the setup fee back. Results depend on your lead volume, market, pricing and how your team handles booked estimates. The calculator is an estimate, not a promise.</p>
+          <p>No. I guarantee the system is delivered and live within seven business days after onboarding, or you get the setup fee back. Results depend on your lead volume, market, pricing, and how your team handles booked estimates. The ROI calculator is an estimate, not a promise.</p>
         </details>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="next-band" id="next" aria-labelledby="next-title">
-    <div class="wrap next-grid">
-      <div>
-        <h2 id="next-title">See it on your lead flow in 15 minutes.</h2>
-        <p>No slide deck. Bring your monthly lead count and average job value. I will show you the three flows and run your numbers live. If it does not pay for itself, I will tell you.</p>
-        <a class="btn btn-light" href="#roi" data-run-numbers>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><rect x="8" y="6" width="8" height="4"/><path d="M8.5 13h1"/><path d="M14.5 13h1"/><path d="M8.5 17h1"/><path d="M14.5 17h1"/></svg>
-          Run Your Numbers
-        </a>
+    <section id="next" aria-labelledby="next-title">
+      <div class="next">
+        <div>
+          <p class="kicker" style="color:#fff">Next step</p>
+          <h2 id="next-title">See it on your lead flow in 15 minutes.</h2>
+          <p>No slide deck. Bring your monthly lead count and average job value. I will show you the three flows and run your numbers live. If it does not pay for itself, I will tell you.</p>
+          <a class="btn btn-primary" href="#roi" data-run-numbers>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><rect x="8" y="6" width="8" height="4"/><path d="M8.5 13h1"/><path d="M14.5 13h1"/><path d="M8.5 17h1"/><path d="M14.5 17h1"/></svg>
+            Run Your Numbers
+          </a>
+        </div>
+        <aside class="contact-card">
+          <span>Book the walkthrough</span>
+          <strong>DEDEBOYOFFICIAL</strong>
+          <p>Lead recovery systems for roofing and restoration contractors in the US, Canada, the Netherlands, and Australia.</p>
+          <div class="contact-line"><a href="https://github.com/dedeboy" target="_blank" rel="noopener">github.com/dedeboy</a></div>
+          <p style="margin-top:16px; margin-bottom:0; font-size:13px; color:rgba(255,255,255,.68)">Message on GitHub with your city and monthly lead count. Ask for the 15-minute walkthrough.</p>
+        </aside>
       </div>
-      <aside class="contact-sheet">
-        <span class="contact-label">Book the walkthrough</span>
-        <strong>DEDEBOYOFFICIAL</strong>
-        <p>Lead recovery systems for roofing and restoration contractors in the United States, Canada, the Netherlands and Australia.</p>
-        <p><a href="https://github.com/dedeboy" target="_blank" rel="noopener">github.com/dedeboy</a></p>
-        <p>Message on GitHub with your city and monthly lead count. I will reply with two available times.</p>
-      </aside>
-    </div>
-  </section>
-</main>
+    </section>
+  </main>
 
-<footer>
-  <div class="wrap footer-inner">
-    <p>This page describes a service and provides an illustrative calculator. It is not a guarantee of revenue, leads, or booked jobs. Third-party software and messaging fees are paid by the client directly. The lead log is an example.</p>
-    <p>© 2027 DEDEBOYOFFICIAL, United States, Canada, Netherlands and Australia</p>
-  </div>
-</footer>
+  <footer>
+    <div class="wrap">
+      <p>This page describes a service and provides an illustrative calculator. It is not a guarantee of revenue, leads, or booked jobs. Third-party software and messaging fees are paid by the client directly. Example conversation is illustrative.</p>
+      <p>© 2027 DEDEBOYOFFICIAL · United States · Canada · Netherlands · Australia</p>
+    </div>
+  </footer>
+</div>
 
 <script>
   (function () {
@@ -715,10 +703,27 @@
         if (window.matchMedia("(pointer: fine)").matches) {
           window.setTimeout(function () {
             inputs.leads.focus({ preventScroll: true });
-          }, reduceMotion ? 0 : 500);
+          }, reduceMotion ? 0 : 520);
         }
       });
     });
+
+    var stage = document.querySelector(".holo-stage");
+    var visual = document.querySelector(".hero-visual");
+    var canTilt = window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (stage && visual && canTilt) {
+      stage.addEventListener("pointermove", function (event) {
+        var rect = stage.getBoundingClientRect();
+        var x = (event.clientX - rect.left) / rect.width - 0.5;
+        var y = (event.clientY - rect.top) / rect.height - 0.5;
+        visual.style.setProperty("--tilt-y", (x * 6).toFixed(2) + "deg");
+        visual.style.setProperty("--tilt-x", (-y * 5).toFixed(2) + "deg");
+      });
+      stage.addEventListener("pointerleave", function () {
+        visual.style.setProperty("--tilt-y", "0deg");
+        visual.style.setProperty("--tilt-x", "0deg");
+      });
+    }
   })();
 </script>
 </body>
