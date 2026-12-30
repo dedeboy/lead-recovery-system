@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Lead Recovery System roof-and-signal mark">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c2c25"/>
+      <stop offset=".55" stop-color="#13201b"/>
+      <stop offset="1" stop-color="#0c1512"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f7f3e8"/>
+      <stop offset="1" stop-color="#f2e5cf"/>
+    </linearGradient>
+  </defs>
+  <!-- Roof-tile shield: a house section, not a generic circle -->
+  <path d="M3.5 22L32 4.5 60.5 22v28.4c0 5-4 8.8-8.9 8.8H12.4c-4.9 0-8.9-3.8-8.9-8.8V22z" fill="url(#tile)"/>
+  <path d="M5.5 22.7L32 7.2l26.5 15.5v27.7c0 4.1-3.2 7.1-7.5 7.1H13c-4.3 0-7.5-3-7.5-7.1V22.7z" fill="none" stroke="#d9ef86" stroke-width="1.1" opacity=".32"/>
+  <!-- Roof ridge -->
+  <path d="M15 40.5L32 24.5l17 16" fill="none" stroke="url(#ridge)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Signal arcs rising from the peak -->
+  <path d="M35.5 17.8c4.8 2.6 8.2 6.5 10.1 10.9" fill="none" stroke="#d9ef86" stroke-width="3" stroke-linecap="round"/>
+  <path d="M37.1 12.7c6.6 3.7 11.5 9.3 14.2 15.5" fill="none" stroke="#d9ef86" stroke-width="2.4" stroke-linecap="round" opacity=".58"/>
+  <!-- Recovered lead pulse along the base -->
+  <path d="M17 51h7.3l4.4-6.2 4.9 10 4.2-5.9h9.2" fill="none" stroke="#e7562a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="24.5" r="4" fill="#e7562a" stroke="#f7f3e8" stroke-width="1.4"/>
+</svg>
