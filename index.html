@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>60-Second Lead Recovery System | For Roofing &amp; Restoration Contractors</title>
-<meta name="description" content="A 60-second lead recovery system for roofing and restoration contractors. Missed calls and after-hours form leads get a text back, qualifying questions, and a booking link.">
+<title>Nexora Studio | Lead Recovery Systems for Roofing &amp; Restoration Contractors</title>
+<meta name="description" content="Nexora Studio builds 60-second lead recovery systems for roofing and restoration contractors. Missed calls and after-hours form leads get a text back, qualifying questions, and a booking link.">
 <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
 
 
@@ -69,13 +69,14 @@
   }
   h1 em{font-style:normal; color:var(--orange)}
   .lede{font-size:clamp(17px, 1.6vw, 20px); line-height:1.55; color:var(--ink-2); max-width:58ch; margin:0 0 30px}
-  .actions{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:26px}
+  .actions{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:26px; min-width:0; max-width:100%}
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:8px;
-    min-height:50px; max-width:100%; padding:13px 22px; border-radius:999px;
-    font-weight:800; font-size:15px; line-height:1.2; text-decoration:none; border:1px solid transparent;
-    white-space:nowrap; transition:transform .18s ease, background .18s ease, border-color .18s ease;
+    min-width:0; min-height:50px; max-width:100%; padding:13px clamp(16px, 5vw, 22px); border-radius:999px;
+    font-weight:800; font-size:clamp(14px, 4vw, 15px); line-height:1.2; text-decoration:none; border:1px solid transparent;
+    white-space:nowrap; box-sizing:border-box; transition:transform .18s ease, background .18s ease, border-color .18s ease;
   }
+  .btn svg{flex:0 0 auto}
   .btn:hover{transform:translateY(-2px)}
   .btn-primary{background:var(--orange); color:#fff; box-shadow:0 10px 24px rgba(231,86,42,.24)}
   .btn-primary:hover{background:var(--orange-dark)}
@@ -284,8 +285,8 @@
   .next-fact:last-child{border-right:0; padding-right:0}
   .next-fact span{display:block; margin-bottom:3px; font-size:11.5px; line-height:1.35; color:rgba(255,255,255,.66)}
   .next-fact strong{display:block; font-size:16px; line-height:1.3; font-weight:800; color:#fff}
-  .next-actions{display:flex; flex-wrap:wrap; align-items:center; gap:12px}
-  .next .btn{width:auto; max-width:100%}
+  .next-actions{display:flex; flex-wrap:wrap; align-items:center; gap:12px; min-width:0; max-width:100%}
+  .next .btn{width:auto; max-width:100%; box-sizing:border-box}
   .next .btn-primary{background:var(--ink); color:#fff; box-shadow:none}
   .next .btn-primary:hover{background:#0b1511}
   .contact-card{background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); border-radius:22px; padding:26px; min-width:0; overflow-wrap:anywhere}
@@ -330,13 +331,18 @@
     .field-band-holo i{width:16px}
     .roi,.guarantee,.next{width:calc(100% - 28px)}
     .next{padding:28px 20px; gap:26px}
-    .next .btn{flex:1 1 100%; width:100%}
+    .next .btn{flex:1 1 100%; width:100%; box-sizing:border-box}
+    .actions .btn{width:100%; box-sizing:border-box}
     .next-fact{flex:1 1 100%; padding:11px 0; border-right:0; border-bottom:1px solid rgba(255,255,255,.2)}
     .next-fact + .next-fact{padding-left:0}
     .next-fact:last-child{border-bottom:0; padding-bottom:0}
     .roi{padding:26px 20px; border-radius:22px}
     .result-row{font-size:13px}
     .contact-card{padding:20px}
+  }
+  @media (max-width:360px){
+    .btn{padding-left:14px; padding-right:14px; gap:6px; font-size:14px}
+    .btn svg{width:16px; height:16px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -378,9 +384,9 @@
       <span class="brand-mark" aria-hidden="true">
         <img src="assets/logo-mark.svg" alt="" width="46" height="46">
       </span>
-      <span>Lead Recovery System</span>
+      <span>Nexora Studio</span>
     </div>
-    <div class="top-meta">For roofing &amp; restoration contractors<br>Built by DEDEBOYOFFICIAL</div>
+    <div class="top-meta">For roofing &amp; restoration contractors<br>Built by Nexora Studio</div>
   </header>
 
   <main>
@@ -653,7 +659,7 @@
         </div>
         <aside class="contact-card" id="contact-card">
           <span>Book the walkthrough</span>
-          <strong>DEDEBOYOFFICIAL</strong>
+          <strong>Nexora Studio</strong>
           <p>Lead recovery systems for roofing and restoration contractors in the US, Canada, the Netherlands, and Australia.</p>
           <div class="contact-line"><a href="https://github.com/dedeboy" target="_blank" rel="noopener">github.com/dedeboy</a></div>
           <p style="margin-top:16px; margin-bottom:0; font-size:13px; color:rgba(255,255,255,.68)">Message on GitHub with your city and monthly lead count. Ask for the 15-minute walkthrough.</p>
@@ -665,7 +671,7 @@
   <footer>
     <div class="wrap">
       <p>This page describes a service and provides an illustrative calculator. It is not a guarantee of revenue, leads, or booked jobs. Third-party software and messaging fees are paid by the client directly. Example conversation is illustrative.</p>
-      <p>© 2027 DEDEBOYOFFICIAL · United States · Canada · Netherlands · Australia</p>
+      <p>© 2027 Nexora Studio · United States · Canada · Netherlands · Australia</p>
     </div>
   </footer>
 </div>
