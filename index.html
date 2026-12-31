@@ -1046,6 +1046,15 @@
   }
   @media print{.next{animation:none !important;box-shadow:none !important}.next::before{display:none}}
 </style>
+
+<style id="stability-pass">
+  /* Prevent scroll/button flicker while keeping the core design */
+  html{scroll-behavior:auto !important}
+  .reveal{filter:none !important;transform:translate3d(0,10px,0) !important;transition:opacity .2s ease var(--reveal-delay,0ms),transform .22s ease var(--reveal-delay,0ms) !important;will-change:auto !important}
+  .reveal.is-visible{filter:none !important;transform:translate3d(0,0,0) !important}
+  .page-picture img,.next,.next::before,.roi,.guarantee,.brand-mark img,.brand-name,.holo-card,.holo-rings span,.card,.step-icon{animation:none !important}
+  .next,.roi,.guarantee,.field-band-frame,.holo-card,.card,.step-icon{transition-duration:.18s !important}
+</style>
 </head>
 <body>
 <div class="page-picture" aria-hidden="true"><img src="assets/photo-backdrop.svg" alt="" width="1600" height="1000"></div>
@@ -1440,11 +1449,9 @@
         event.preventDefault();
         var target = document.getElementById("roi");
         var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        target.scrollIntoView({ behavior: "auto", block: "start" });
         if (window.matchMedia("(pointer: fine)").matches) {
-          window.setTimeout(function () {
-            inputs.leads.focus({ preventScroll: true });
-          }, reduceMotion ? 0 : 520);
+          inputs.leads.focus({ preventScroll: true });
         }
       });
     });
