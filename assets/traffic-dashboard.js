@@ -315,6 +315,21 @@
     var noteEl = document.querySelector('[data-kpi-note="source"]');
     if (noteEl) noteEl.textContent = top[1] > 0 ? top[1].toLocaleString() + " visits" : "Waiting for visits";
 
+    var refTotal = refItems.reduce(function (sum, item) {
+      return sum + item[1];
+    }, 0);
+    var sparkPct = {
+      total: total > 0 ? 100 : 0,
+      home: total > 0 ? Math.round((home / total) * 100) : 0,
+      cta: total > 0 ? Math.min(100, Math.round((ctaTotal / total) * 100)) : 0,
+      source: refTotal > 0 ? Math.round((top[1] / refTotal) * 100) : 0
+    };
+    var sparks = document.querySelectorAll("[data-spark]");
+    for (var s = 0; s < sparks.length; s++) {
+      var sk = sparks[s].getAttribute("data-spark");
+      sparks[s].style.width = (sparkPct[sk] || 0) + "%";
+    }
+
     renderBars(document.getElementById("sourceBars"), refItems, "teal");
     renderBars(document.getElementById("pageBars"), pageItems, "");
     renderBars(document.getElementById("ctaBars"), ctaItems, "orange");

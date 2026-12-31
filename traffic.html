@@ -61,8 +61,7 @@
   .kpi-value{font-size:clamp(34px,4vw,52px);font-weight:800;letter-spacing:-.04em;margin:16px 0 4px;line-height:1}
   .kpi-note{color:var(--muted);font-size:13px}
   .kpi-spark{height:3px;border-radius:99px;background:rgba(255,255,255,.09);margin-top:18px;overflow:hidden}
-  .kpi-spark i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--lime),var(--orange));animation:sparkGrow 1.4s .45s cubic-bezier(.2,.8,.2,1) forwards}
-  @keyframes sparkGrow{to{width:var(--w,72%)}}
+  .kpi-spark i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--lime),var(--orange));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
   .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   .panel{padding:24px;animation:riseIn .9s cubic-bezier(.2,.8,.2,1) both}
   .panel:nth-child(1){animation-delay:.42s}.panel:nth-child(2){animation-delay:.5s}.panel:nth-child(3){animation-delay:.58s}.panel:nth-child(4){animation-delay:.66s}.panel:nth-child(5){animation-delay:.74s}
@@ -131,10 +130,10 @@
   </section>
 
   <section class="kpis" aria-label="Key metrics">
-    <article class="kpi"><div class="kpi-label">Total page views <span class="kpi-icon">◈</span></div><div class="kpi-value" data-kpi="total">0</div><div class="kpi-note">All pages combined</div><div class="kpi-spark"><i style="--w:78%"></i></div></article>
-    <article class="kpi"><div class="kpi-label">Home views <span class="kpi-icon">⌂</span></div><div class="kpi-value" data-kpi="home">0</div><div class="kpi-note">Main landing page</div><div class="kpi-spark"><i style="--w:62%"></i></div></article>
-    <article class="kpi"><div class="kpi-label">CTA clicks <span class="kpi-icon">↗</span></div><div class="kpi-value" data-kpi="cta">0</div><div class="kpi-note">Reserve + onboarding + social</div><div class="kpi-spark"><i style="--w:55%"></i></div></article>
-    <article class="kpi"><div class="kpi-label">Top source <span class="kpi-icon">◎</span></div><div class="kpi-value" data-kpi="source" style="font-size:30px;letter-spacing:-.02em">—</div><div class="kpi-note" data-kpi-note="source">Waiting for visits</div><div class="kpi-spark"><i style="--w:48%"></i></div></article>
+    <article class="kpi"><div class="kpi-label">Total page views <span class="kpi-icon">◈</span></div><div class="kpi-value" data-kpi="total">0</div><div class="kpi-note">All pages combined</div><div class="kpi-spark"><i data-spark="total"></i></div></article>
+    <article class="kpi"><div class="kpi-label">Home views <span class="kpi-icon">⌂</span></div><div class="kpi-value" data-kpi="home">0</div><div class="kpi-note">Main landing page</div><div class="kpi-spark"><i data-spark="home"></i></div></article>
+    <article class="kpi"><div class="kpi-label">CTA clicks <span class="kpi-icon">↗</span></div><div class="kpi-value" data-kpi="cta">0</div><div class="kpi-note">Reserve + onboarding + social</div><div class="kpi-spark"><i data-spark="cta"></i></div></article>
+    <article class="kpi"><div class="kpi-label">Top source <span class="kpi-icon">◎</span></div><div class="kpi-value" data-kpi="source" style="font-size:30px;letter-spacing:-.02em">—</div><div class="kpi-note" data-kpi-note="source">Waiting for visits</div><div class="kpi-spark"><i data-spark="source"></i></div></article>
   </section>
 
   <section class="grid">
