@@ -1061,8 +1061,8 @@
   .brand-mark img{animation:mainLogoFloat 3.2s ease-in-out infinite !important;filter:none !important;transition:none !important;will-change:transform}
   .brand:hover .brand-mark img{animation-play-state:paused;transform:rotate(-4deg) scale(1.05);filter:none !important}
   .brand-name{background:none !important;color:var(--ink) !important;-webkit-text-fill-color:var(--ink) !important;filter:none !important;text-shadow:0 1px 0 rgba(255,255,255,.72) !important;display:inline-block;animation:mainWordLift 3.2s ease-in-out infinite !important;will-change:transform,opacity}
-  @keyframes mainLogoFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-2px) rotate(1.5deg)}}
-  @keyframes mainWordLift{0%,100%{transform:translateY(0);opacity:.94}50%{transform:translateY(-1px);opacity:1}}
+  @keyframes mainLogoFloat{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}50%{transform:translateY(-4px) rotate(4deg) scale(1.04)}}
+  @keyframes mainWordLift{0%,100%{transform:translateY(0);opacity:.86}50%{transform:translateY(-2px);opacity:1}}
   @media (prefers-reduced-motion:reduce){.brand-mark img,.brand-name{animation:none !important}}
 </style>
 </head>
@@ -1347,6 +1347,7 @@
             </a>
             <a class="btn btn-ghost-light" href="#contact-card">Book the walkthrough</a>
             <a class="btn btn-ghost-light" href="reserve.html">Reserve a build slot</a>
+            <a class="btn btn-ghost-light" href="onboarding.html">Onboarding form</a>
           </div>
         </div>
         <aside class="contact-card" id="contact-card">
