@@ -97,3 +97,195 @@ body.printing-summary .summary h3{margin-bottom:12px}
   body.printing-summary .summary{display:block !important}
   .summary pre{font-size:11pt;line-height:1.5}
 }
+
+/* Liquid-glass pass for the reservation and onboarding pages */
+:root{
+  --liquid-shadow:0 32px 76px rgba(20,35,28,.18),0 14px 34px rgba(231,86,42,.12),22px 26px 58px rgba(108,220,255,.18),-22px 26px 54px rgba(255,140,195,.15),inset 0 1px 0 rgba(255,255,255,.96);
+  --liquid-shadow-strong:0 44px 96px rgba(20,35,28,.23),0 20px 44px rgba(231,86,42,.18),28px 34px 72px rgba(108,220,255,.24),-28px 34px 68px rgba(255,140,195,.20),inset 0 1px 0 #fff;
+}
+.bg img{position:absolute;inset:0;animation:sysBgDrift 34s ease-in-out infinite alternate;will-change:transform}
+.bg::before{
+  content:"";position:absolute;z-index:1;inset:-28%;
+  background:conic-gradient(from 0deg at 50% 50%,rgba(217,239,134,.34),rgba(108,220,255,.28),rgba(255,140,195,.24),rgba(255,156,94,.3),rgba(217,239,134,.34));
+  filter:blur(78px);opacity:.5;animation:sysHoloSpin 44s linear infinite;mix-blend-mode:soft-light;pointer-events:none;
+}
+.bg::after{z-index:2}
+@keyframes sysBgDrift{0%{transform:scale(1.04) translate3d(0,0,0)}100%{transform:scale(1.09) translate3d(-1.2%,-1%,0)}}
+@keyframes sysHoloSpin{from{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.08)}to{transform:rotate(360deg) scale(1)}}
+h1,h2,h3{letter-spacing:-.038em;text-shadow:0 1px 0 rgba(255,255,255,.72),0 16px 36px rgba(19,32,27,.18),0 4px 18px rgba(108,220,255,.09)}
+.hero h1{
+  background:linear-gradient(105deg,#13201b 0%,#13201b 34%,#2f5a49 47%,#7a5137 57%,#13201b 72%,#13201b 100%);
+  background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(255,255,255,.55)) drop-shadow(0 16px 30px rgba(19,32,27,.16));
+  animation:sysTextSheen 9s ease-in-out infinite;
+}
+@keyframes sysTextSheen{0%,58%{background-position:130% 0}86%,100%{background-position:-40% 0}}
+.lede,.hero .eyebrow,.small,.note,.field label,.form-section-title,footer{text-shadow:0 1px 0 rgba(255,255,255,.66),0 8px 18px rgba(19,32,27,.08)}
+.card p,.note,.summary pre{text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.form-card,.card,.note,.summary{
+  background:linear-gradient(135deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.58) 48%,rgba(255,255,255,.44) 100%);
+  border:1px solid rgba(255,255,255,.94);
+  box-shadow:var(--liquid-shadow);
+  -webkit-backdrop-filter:blur(28px) saturate(175%);backdrop-filter:blur(28px) saturate(175%);
+  transition:transform .42s cubic-bezier(.2,.8,.22,1),box-shadow .42s ease,border-color .3s ease;
+}
+.form-card{position:relative;overflow:hidden}
+.form-card::before{
+  content:"";position:absolute;top:0;left:6%;right:6%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.98),transparent);pointer-events:none;
+}
+.card:hover,.note:hover,.form-card:hover{border-color:#fff;box-shadow:var(--liquid-shadow-strong)}
+.card:active,.note:active{transform:scale(.992);transition-duration:.12s}
+.form-section-title{
+  display:inline-flex;align-items:center;width:fit-content;max-width:100%;margin:30px 0 16px;padding:9px 15px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.42));
+  border:1px solid rgba(255,255,255,.94);
+  box-shadow:0 14px 32px rgba(20,35,28,.12),0 6px 16px rgba(231,86,42,.11),10px 12px 26px rgba(108,220,255,.13),-10px 12px 24px rgba(255,140,195,.10),inset 0 1px 0 #fff;
+  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  color:var(--orange-dark);letter-spacing:.09em;
+}
+.form-section-title:first-of-type{margin-top:4px}
+.field label{font-weight:750;color:var(--ink)}
+.field input,.field select,.field textarea{
+  background:linear-gradient(135deg,rgba(255,255,255,.86),rgba(255,255,255,.58)) !important;
+  border:1px solid rgba(255,255,255,.96) !important;border-radius:14px;
+  box-shadow:0 14px 32px rgba(20,35,28,.11),0 5px 14px rgba(231,86,42,.08),10px 12px 26px rgba(108,220,255,.11),-10px 12px 24px rgba(255,140,195,.09),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.55);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+  transition:transform .28s cubic-bezier(.2,.8,.22,1),box-shadow .3s ease,border-color .25s ease,background .3s ease;
+}
+.field input:hover,.field select:hover,.field textarea:hover{
+  transform:translateY(-2px);border-color:#fff;
+  box-shadow:0 20px 42px rgba(20,35,28,.14),0 8px 20px rgba(231,86,42,.12),14px 16px 34px rgba(108,220,255,.16),-14px 16px 30px rgba(255,140,195,.12),inset 0 1px 0 #fff;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  transform:translateY(-2px);border-color:rgba(231,86,42,.78) !important;
+  box-shadow:0 0 0 4px rgba(231,86,42,.16),0 20px 44px rgba(20,35,28,.15),0 8px 22px rgba(231,86,42,.14),14px 16px 34px rgba(108,220,255,.18),-14px 16px 30px rgba(255,140,195,.13),inset 0 1px 0 #fff;
+}
+.checks{
+  background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.40));
+  border:1px solid rgba(255,255,255,.92);border-radius:16px;
+  box-shadow:0 18px 40px rgba(20,35,28,.12),0 7px 18px rgba(231,86,42,.08),12px 14px 30px rgba(108,220,255,.12),-12px 14px 28px rgba(255,140,195,.10),inset 0 1px 0 #fff;
+  -webkit-backdrop-filter:blur(18px) saturate(165%);backdrop-filter:blur(18px) saturate(165%);
+}
+.checks label{text-shadow:0 1px 0 rgba(255,255,255,.65)}
+.checks input{accent-color:var(--orange);filter:drop-shadow(0 2px 4px rgba(231,86,42,.25))}
+.summary{background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255,255,.62));border-radius:24px;padding:26px}
+.summary h3{font-size:26px}
+.summary.is-visible{animation:sysSummaryIn .55s cubic-bezier(.2,.8,.22,1) both}
+@keyframes sysSummaryIn{from{opacity:0;transform:translateY(20px) scale(.98);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+.btn{
+  position:relative;overflow:hidden;isolation:isolate;
+  transition:transform .24s cubic-bezier(.2,.8,.22,1),box-shadow .3s ease,filter .3s ease;
+}
+.btn::before{
+  content:"";position:absolute;top:-2px;bottom:-2px;left:-70%;width:52%;z-index:-1;pointer-events:none;
+  background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.46) 48%,transparent 100%);
+  transform:skewX(-22deg);transition:left .62s cubic-bezier(.2,.8,.22,1);
+}
+.btn:hover::before{left:135%}
+.btn:hover{transform:translateY(-3px) scale(1.025)}
+.btn:active{transform:scale(.96);transition-duration:.08s}
+.note{text-shadow:0 1px 0 rgba(255,255,255,.62)}
+footer{padding-top:30px}
+@media (max-width:640px){.form-card{border-radius:22px}.summary{padding:20px}.card:hover,.note:hover,.form-card:hover,.field input:hover,.field select:hover,.field textarea:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .bg img,.bg::before,.hero h1,.summary.is-visible{animation:none !important}
+  .form-card,.card,.note,.summary,.field input,.field select,.field textarea,.btn{transition:none !important}
+  .card:hover,.note:hover,.form-card:hover,.field input:hover,.field select:hover,.field textarea:hover,.btn:hover{transform:none !important}
+  .btn::before{display:none}
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  .form-card,.card,.note,.summary,.checks,.field input,.field select,.field textarea,.form-section-title{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+  .form-card,.card,.note,.summary,.checks{background:rgba(255,253,247,.98) !important}
+}
+@media print{.bg::before{display:none}.form-card,.card,.note,.summary{box-shadow:none !important;backdrop-filter:none !important;background:#fff !important}.btn::before{display:none}}
+
+/* Step icon medallions on the reservation page */
+.steps-row .card{position:relative;overflow:hidden;transition:transform .42s cubic-bezier(.2,.8,.22,1),box-shadow .42s ease,border-color .3s ease}
+.steps-row .card:hover{transform:translateY(-6px) scale(1.012);border-color:#fff;box-shadow:var(--liquid-shadow-strong)}
+.steps-row .card:active{transform:scale(.99);transition-duration:.12s}
+.step-icon{
+  width:58px;height:58px;display:grid;place-items:center;margin-bottom:17px;border-radius:19px;
+  color:var(--orange-dark);
+  background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(255,255,255,.52));
+  border:1px solid rgba(255,255,255,.98);
+  box-shadow:0 16px 36px rgba(20,35,28,.15),0 7px 18px rgba(231,86,42,.14),11px 13px 28px rgba(108,220,255,.17),-11px 13px 26px rgba(255,140,195,.13),inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.4);
+  -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
+  transition:transform .42s cubic-bezier(.2,.8,.22,1),box-shadow .42s ease;
+}
+.step-icon svg{display:block;filter:drop-shadow(0 3px 5px rgba(19,32,27,.18))}
+.steps-row .card:nth-child(1) .step-icon{color:#c7431b}
+.steps-row .card:nth-child(2) .step-icon{color:#0d6f8c;box-shadow:0 16px 36px rgba(20,35,28,.15),0 7px 18px rgba(108,220,255,.20),11px 13px 28px rgba(108,220,255,.18),-11px 13px 26px rgba(255,140,195,.10),inset 0 1px 0 #fff}
+.steps-row .card:nth-child(3) .step-icon{color:#4d7a20;box-shadow:0 16px 36px rgba(20,35,28,.15),0 7px 18px rgba(154,200,65,.20),11px 13px 28px rgba(217,239,134,.20),-11px 13px 26px rgba(108,220,255,.10),inset 0 1px 0 #fff}
+.steps-row .card:nth-child(4) .step-icon{color:#8a3f8f;box-shadow:0 16px 36px rgba(20,35,28,.15),0 7px 18px rgba(255,140,195,.20),11px 13px 28px rgba(255,140,195,.18),-11px 13px 26px rgba(108,220,255,.12),inset 0 1px 0 #fff}
+.steps-row .card:hover .step-icon{transform:translateY(-3px) rotate(-4deg) scale(1.07)}
+@media (prefers-reduced-motion:reduce){.steps-row .card,.step-icon{transition:none !important}.steps-row .card:hover,.steps-row .card:hover .step-icon{transform:none !important}}
+
+/* Aurora invoice button */
+.btn-invoice{
+  color:#fff;border:1px solid rgba(255,255,255,.48);
+  background:linear-gradient(115deg,#10261f 0%,#1d5a48 30%,#c84a22 64%,#f09b55 86%,#ffd39b 100%);
+  background-size:230% 100%;background-position:0% 50%;
+  box-shadow:0 22px 48px rgba(19,32,27,.28),0 10px 26px rgba(231,86,42,.26),18px 18px 48px rgba(108,220,255,.24),-16px 18px 42px rgba(255,140,195,.20),inset 0 1px 0 rgba(255,255,255,.58),inset 0 -1px 0 rgba(0,0,0,.24);
+  text-shadow:0 1px 10px rgba(10,20,16,.35);
+  animation:invoiceAurora 6.5s ease-in-out infinite alternate;
+  transition:transform .26s cubic-bezier(.2,.8,.22,1),box-shadow .32s ease,background-position .5s ease;
+}
+.btn-invoice:hover{
+  transform:translateY(-3px) scale(1.03);background-position:100% 50%;
+  box-shadow:0 30px 64px rgba(19,32,27,.34),0 14px 32px rgba(231,86,42,.34),24px 24px 58px rgba(108,220,255,.32),-22px 24px 54px rgba(255,140,195,.28),inset 0 1px 0 rgba(255,255,255,.7);
+}
+.btn-invoice:active{transform:scale(.96)}
+@keyframes invoiceAurora{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+
+/* Heavier glass and coloured shadow on the reservation CTA card */
+.cta-panel{
+  position:relative;overflow:hidden;padding:clamp(26px,4vw,44px);border-radius:28px;
+  background:linear-gradient(135deg,rgba(255,255,255,.90) 0%,rgba(255,255,255,.58) 46%,rgba(255,255,255,.38) 100%);
+  border:1.5px solid rgba(255,255,255,.98);
+  box-shadow:0 52px 116px rgba(20,35,28,.25),0 24px 58px rgba(231,86,42,.19),36px 42px 92px rgba(108,220,255,.27),-36px 42px 86px rgba(255,140,195,.22),0 4px 14px rgba(19,32,27,.08),inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.48);
+  -webkit-backdrop-filter:blur(34px) saturate(185%);backdrop-filter:blur(34px) saturate(185%);
+  transition:transform .48s cubic-bezier(.2,.8,.22,1),box-shadow .48s ease,border-color .3s ease;
+}
+.cta-panel::before{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(circle at 12% 0%,rgba(255,255,255,.86),transparent 34%),linear-gradient(120deg,transparent 42%,rgba(255,255,255,.32) 50%,transparent 58%);
+  opacity:.78;
+}
+.cta-panel > *{position:relative;z-index:1}
+.cta-panel:hover{
+  transform:translateY(-5px) scale(1.004);border-color:#fff;
+  box-shadow:0 64px 132px rgba(20,35,28,.29),0 30px 68px rgba(231,86,42,.24),44px 50px 104px rgba(108,220,255,.33),-44px 50px 98px rgba(255,140,195,.28),inset 0 1px 0 #fff;
+}
+
+/* Cleaner inline links instead of underlined dots */
+.note a,footer a{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.94);
+  background:linear-gradient(135deg,rgba(255,255,255,.86),rgba(255,255,255,.52));
+  box-shadow:0 8px 18px rgba(20,35,28,.10),0 3px 10px rgba(231,86,42,.10),inset 0 1px 0 #fff;
+  text-decoration:none;color:var(--orange-dark);font-weight:800;text-shadow:0 1px 0 rgba(255,255,255,.7);
+  transition:transform .22s cubic-bezier(.2,.8,.22,1),box-shadow .25s ease;
+}
+.note a:hover,footer a:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(20,35,28,.14),0 5px 14px rgba(231,86,42,.14),inset 0 1px 0 #fff}
+
+/* Motion for reservation and onboarding pages */
+.motion-ready .reveal{
+  opacity:0;transform:translate3d(0,28px,0) scale(.985);filter:blur(7px);
+  transition:opacity .72s ease var(--reveal-delay,0ms),transform .86s cubic-bezier(.2,.8,.22,1) var(--reveal-delay,0ms),filter .72s ease var(--reveal-delay,0ms);
+  will-change:opacity,transform,filter;
+}
+.motion-ready .reveal.is-visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+.motion-ready .step-icon.reveal{transform:translateY(22px) scale(.8) rotate(-9deg)}
+.motion-ready .step-icon.reveal.is-visible{transform:translateY(0) scale(1) rotate(0deg)}
+.motion-ready .card.reveal.is-visible:hover{transform:translateY(-6px) scale(1.012)}
+.motion-ready .steps-row .card.reveal.is-visible:hover .step-icon{transform:translateY(-3px) rotate(-4deg) scale(1.07)}
+.motion-ready .step-icon.reveal.is-visible{transition:transform .52s cubic-bezier(.2,.8,.22,1) var(--reveal-delay,0ms),opacity .5s ease var(--reveal-delay,0ms),filter .5s ease var(--reveal-delay,0ms),box-shadow .4s ease}
+
+@media (prefers-reduced-motion:reduce){
+  .btn-invoice{animation:none}
+  .motion-ready .reveal{opacity:1 !important;transform:none !important;filter:none !important;transition:none !important}
+  .cta-panel,.btn-invoice{transition:none !important}
+  .cta-panel:hover,.btn-invoice:hover{transform:none !important}
+}
+@media print{
+  .motion-ready .reveal{opacity:1 !important;transform:none !important;filter:none !important}
+  .btn-invoice{animation:none}
+}
