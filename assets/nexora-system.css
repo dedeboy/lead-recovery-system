@@ -289,3 +289,9 @@ footer{padding-top:30px}
   .motion-ready .reveal{opacity:1 !important;transform:none !important;filter:none !important}
   .btn-invoice{animation:none}
 }
+
+.after-card .step-icon{margin-bottom:15px}
+.grid-2 .after-card:nth-child(1) .step-icon{color:#0d6f8c}
+.grid-2 .after-card:nth-child(2) .step-icon{color:#4d7a20}
+.after-card:hover .step-icon{transform:translateY(-3px) rotate(-4deg) scale(1.07)}
+@media (prefers-reduced-motion:reduce){.after-card:hover .step-icon{transform:none !important}}
