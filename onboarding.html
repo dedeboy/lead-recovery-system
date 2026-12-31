@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Client Onboarding Form | Nexora Studio</title>
+<meta name="description" content="Nexora Studio client onboarding form for the 60-Second Lead Recovery System. Fill it in after payment and send the completed summary back to Nexora Studio.">
+<link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+<link rel="stylesheet" href="assets/nexora-system.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><img src="assets/photo-backdrop.svg" alt="" width="1600" height="1000"></div>
+
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Nexora Studio home">
+      <img src="assets/logo-mark.svg" alt="" width="46" height="46">
+      <span class="brand-text"><span class="brand-name">Nexora</span><span class="brand-sub">Studio</span></span>
+    </a>
+    <a class="top-link" href="reserve.html">Back to reservation page</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Client onboarding</p>
+      <h1>Tell us what we need to launch your build.</h1>
+      <p class="lede">Complete this after your bank transfer has cleared. Your answers stay in this browser until you copy or print them. Do not enter passwords, card numbers or bank login details in this form.</p>
+    </section>
+
+    <section aria-labelledby="form-title">
+      <h2 id="form-title" class="visually-hidden-heading">Onboarding form</h2>
+      <form class="form-card" id="onboarding-form" novalidate>
+        <p class="form-section-title">1. Business and contact</p>
+        <div class="form-grid">
+          <div class="field"><label for="legal_name">Legal business name</label><input id="legal_name" name="legal_name" type="text" autocomplete="organization" required></div>
+          <div class="field"><label for="trade_name">Trade name <span>(if different)</span></label><input id="trade_name" name="trade_name" type="text"></div>
+          <div class="field"><label for="owner_name">Owner or GM name</label><input id="owner_name" name="owner_name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="role">Role</label><input id="role" name="role" type="text" placeholder="Owner, General Manager, Operations"></div>
+          <div class="field"><label for="mobile">Mobile phone</label><input id="mobile" name="mobile" type="tel" autocomplete="tel" required></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="billing_email">Billing email <span>(if different)</span></label><input id="billing_email" name="billing_email" type="email"></div>
+          <div class="field"><label for="address">Business address</label><input id="address" name="address" type="text" autocomplete="street-address"></div>
+          <div class="field"><label for="city_country">City and country</label><input id="city_country" name="city_country" type="text" autocomplete="address-level2"></div>
+          <div class="field"><label for="timezone">Time zone</label><input id="timezone" name="timezone" type="text" placeholder="e.g. America/Chicago, Europe/Amsterdam, Australia/Sydney"></div>
+        </div>
+
+        <p class="form-section-title">2. Invoice and payment</p>
+        <div class="form-grid">
+          <div class="field"><label for="package">Package</label><select id="package" name="package"><option value="">Choose one</option><option>Founding client — $7,500</option><option>Standard build — $12,500</option><option>Multi-location or multi-workflow — quoted</option></select></div>
+          <div class="field"><label for="invoice_ref">Invoice number</label><input id="invoice_ref" name="invoice_ref" type="text" placeholder="NXS-2027-001"></div>
+          <div class="field"><label for="payment_date">Bank transfer date</label><input id="payment_date" name="payment_date" type="date"></div>
+          <div class="field"><label for="transfer_ref">Transfer reference</label><input id="transfer_ref" name="transfer_ref" type="text" placeholder="Reference shown on your bank transfer"></div>
+        </div>
+
+        <p class="form-section-title">3. Phone and lead flow</p>
+        <div class="form-grid">
+          <div class="field"><label for="main_phone">Main business phone number</label><input id="main_phone" name="main_phone" type="tel" required></div>
+          <div class="field"><label for="phone_provider">Phone provider or system</label><input id="phone_provider" name="phone_provider" type="text" placeholder="e.g. RingCentral, Verizon, Google Voice"></div>
+          <div class="field"><label for="forwarding">Can calls be forwarded or can missed-call notifications be enabled?</label><select id="forwarding" name="forwarding"><option value="">Choose one</option><option>Yes</option><option>No</option><option>Not sure, need help checking</option></select></div>
+          <div class="field"><label for="monthly_leads">Approximate inbound leads per month</label><input id="monthly_leads" name="monthly_leads" type="number" min="0" inputmode="numeric"></div>
+          <div class="field"><label for="avg_job_value">Average job value</label><input id="avg_job_value" name="avg_job_value" type="text" placeholder="e.g. $9,000"></div>
+          <div class="field"><label for="service_area">Service area</label><input id="service_area" name="service_area" type="text" placeholder="Cities, counties or radius"></div>
+          <div class="field"><label for="hours">Business hours</label><input id="hours" name="hours" type="text" placeholder="e.g. Mon–Fri 7am–6pm, Sat 8am–2pm"></div>
+          <div class="field"><label for="services">Main services</label><input id="services" name="services" type="text" placeholder="Roof repair, replacement, storm restoration, gutters"></div>
+          <div class="field field-wide">
+            <label>Where do leads come from? <span>(check all that apply)</span></label>
+            <div class="checks">
+              <label><input type="checkbox" name="lead_source" value="Google Ads"> Google Ads</label>
+              <label><input type="checkbox" name="lead_source" value="Local Services Ads"> Local Services Ads</label>
+              <label><input type="checkbox" name="lead_source" value="Google Business Profile"> Google Business Profile</label>
+              <label><input type="checkbox" name="lead_source" value="Website forms"> Website forms</label>
+              <label><input type="checkbox" name="lead_source" value="Facebook or Instagram lead ads"> Facebook or Instagram lead ads</label>
+              <label><input type="checkbox" name="lead_source" value="Social media DMs"> Social media DMs</label>
+              <label><input type="checkbox" name="lead_source" value="Phone calls"> Phone calls</label>
+              <label><input type="checkbox" name="lead_source" value="Referrals"> Referrals</label>
+            </div>
+          </div>
+        </div>
+
+        <p class="form-section-title">4. Systems and access</p>
+        <p class="note mb-18"><strong>Security note:</strong> do not enter passwords or login credentials here. After kickoff we will use the platform’s secure access or invite process. This form only records the information we need to prepare your build.</p>
+        <div class="form-grid">
+          <div class="field"><label for="calendar">Calendar or booking link</label><input id="calendar" name="calendar" type="url" placeholder="https://..."></div>
+          <div class="field"><label for="crm_name">CRM or lead platform</label><input id="crm_name" name="crm_name" type="text" placeholder="e.g. JobNimbus, HubSpot, GoHighLevel, Google Sheet"></div>
+          <div class="field field-wide"><label for="form_provider">Website form provider or platform <span>(if known)</span></label><input id="form_provider" name="form_provider" type="text" placeholder="e.g. WordPress, Wix, Webflow, Facebook lead form"></div>
+          <div class="field"><label for="alert_mobile">Owner alert mobile</label><input id="alert_mobile" name="alert_mobile" type="tel"></div>
+          <div class="field"><label for="alert_email">Owner alert email</label><input id="alert_email" name="alert_email" type="email"></div>
+          <div class="field"><label for="escalation">After-hours escalation contact</label><input id="escalation" name="escalation" type="text" placeholder="Name and phone"></div>
+          <div class="field"><label for="billing_contact">Third-party software billing contact</label><input id="billing_contact" name="billing_contact" type="text" placeholder="Name and email"></div>
+        </div>
+
+        <p class="form-section-title">5. Messaging preferences</p>
+        <div class="form-grid">
+          <div class="field"><label for="signoff">Message sign-off name</label><input id="signoff" name="signoff" type="text" placeholder="e.g. The team at [Company]"></div>
+          <div class="field"><label for="tone">Preferred tone</label><select id="tone" name="tone"><option value="">Choose one</option><option>Direct and practical</option><option>Friendly and local</option><option>Short and professional</option><option>Other, described in notes</option></select></div>
+          <div class="field field-wide"><label for="consent">What consent or opt-out wording do your forms use today?</label><textarea id="consent" name="consent" placeholder="Paste the SMS or contact consent language from your forms, if any."></textarea></div>
+          <div class="field field-wide"><label for="notes">Anything else we should know before kickoff?</label><textarea id="notes" name="notes" placeholder="Existing automations, special hours, multiple locations, priority lead types, etc."></textarea></div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Generate summary</button>
+          <button class="btn btn-secondary" type="button" id="copy-summary" disabled>Copy summary</button>
+          <button class="btn btn-secondary" type="button" id="print-summary">Print or save PDF</button>
+          <span class="status" id="form-status" role="status" aria-live="polite"></span>
+        </div>
+        <p class="note mt-22"><strong>How to send it:</strong> generate the summary, copy it into an email or message to us on <a href="https://github.com/dedeboy" target="_blank" rel="noopener noreferrer">GitHub</a>, or print it to PDF. Nothing is uploaded from this page automatically.</p>
+      </form>
+
+      <div class="summary" id="summary" aria-live="polite">
+        <h3>Your onboarding summary</h3>
+        <pre id="summary-output"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2027 Nexora Studio · Client onboarding form · <a href="index.html">Main page</a></footer>
+</div>
+
+<script src="assets/onboarding.js" defer></script>
+</body>
+</html>
