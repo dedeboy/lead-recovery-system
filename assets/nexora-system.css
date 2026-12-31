@@ -462,3 +462,11 @@ footer{padding-top:30px}
 @media (prefers-reduced-motion:reduce){
   .reserve-page .btn-secondary{transition:none !important}
 }
+
+.social-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.social-links .btn{min-height:44px;padding:10px 16px;font-size:13.5px}
+@media (max-width:640px){.social-links{display:grid;grid-template-columns:1fr}}
+
+.social-links .btn{width:56px;height:56px;min-height:56px;padding:0;border-radius:17px}
+.social-links .btn svg{width:25px;height:25px;display:block}
+@media (max-width:640px){.social-links{display:flex;flex-wrap:wrap}.social-links .btn{width:52px;height:52px;flex:0 0 auto}}
