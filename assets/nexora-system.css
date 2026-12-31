@@ -103,11 +103,11 @@ body.printing-summary .summary h3{margin-bottom:12px}
   --liquid-shadow:0 32px 76px rgba(20,35,28,.18),0 14px 34px rgba(231,86,42,.12),22px 26px 58px rgba(108,220,255,.18),-22px 26px 54px rgba(255,140,195,.15),inset 0 1px 0 rgba(255,255,255,.96);
   --liquid-shadow-strong:0 44px 96px rgba(20,35,28,.23),0 20px 44px rgba(231,86,42,.18),28px 34px 72px rgba(108,220,255,.24),-28px 34px 68px rgba(255,140,195,.20),inset 0 1px 0 #fff;
 }
-.bg img{position:absolute;inset:0;animation:sysBgDrift 16s ease-in-out infinite alternate;will-change:transform}
+.bg img{position:absolute;inset:0;animation:sysBgDrift 12s ease-in-out infinite alternate;will-change:transform}
 .bg::before{
   content:"";position:absolute;z-index:1;inset:-28%;
   background:conic-gradient(from 0deg at 50% 50%,rgba(217,239,134,.34),rgba(108,220,255,.28),rgba(255,140,195,.24),rgba(255,156,94,.3),rgba(217,239,134,.34));
-  filter:blur(78px);opacity:.5;animation:sysHoloSpin 22s linear infinite;mix-blend-mode:soft-light;pointer-events:none;
+  filter:blur(78px);opacity:.5;animation:sysHoloSpin 17s linear infinite;mix-blend-mode:soft-light;pointer-events:none;
 }
 .bg::after{z-index:2}
 @keyframes sysBgDrift{0%{transform:scale(1.04) translate3d(0,0,0)}100%{transform:scale(1.09) translate3d(-1.2%,-1%,0)}}
@@ -116,7 +116,7 @@ h1,h2,h3{letter-spacing:-.038em;text-shadow:0 1px 0 rgba(255,255,255,.72),0 16px
 .hero h1{
   background:linear-gradient(105deg,#13201b 0%,#13201b 34%,#2f5a49 47%,#7a5137 57%,#13201b 72%,#13201b 100%);
   background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(255,255,255,.55)) drop-shadow(0 16px 30px rgba(19,32,27,.16));
-  animation:sysTextSheen 4.5s ease-in-out infinite;
+  animation:sysTextSheen 3.6s ease-in-out infinite;
 }
 @keyframes sysTextSheen{0%,58%{background-position:130% 0}86%,100%{background-position:-40% 0}}
 .lede,.hero .eyebrow,.small,.note,.field label,.form-section-title,footer{text-shadow:0 1px 0 rgba(255,255,255,.66),0 8px 18px rgba(19,32,27,.08)}
@@ -169,7 +169,7 @@ h1,h2,h3{letter-spacing:-.038em;text-shadow:0 1px 0 rgba(255,255,255,.72),0 16px
 .checks input{accent-color:var(--orange);filter:drop-shadow(0 2px 4px rgba(231,86,42,.25))}
 .summary{background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255,255,.62));border-radius:24px;padding:26px}
 .summary h3{font-size:26px}
-.summary.is-visible{animation:sysSummaryIn .3s cubic-bezier(.2,.8,.22,1) both}
+.summary.is-visible{animation:sysSummaryIn .24s cubic-bezier(.2,.8,.22,1) both}
 @keyframes sysSummaryIn{from{opacity:0;transform:translateY(20px) scale(.98);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
 .btn{
   position:relative;overflow:hidden;isolation:isolate;
@@ -226,7 +226,7 @@ footer{padding-top:30px}
   background-size:230% 100%;background-position:0% 50%;
   box-shadow:0 22px 48px rgba(19,32,27,.28),0 10px 26px rgba(231,86,42,.26),18px 18px 48px rgba(108,220,255,.24),-16px 18px 42px rgba(255,140,195,.20),inset 0 1px 0 rgba(255,255,255,.58),inset 0 -1px 0 rgba(0,0,0,.24);
   text-shadow:0 1px 10px rgba(10,20,16,.35);
-  animation:invoiceAurora 3.4s ease-in-out infinite alternate;
+  animation:invoiceAurora 2.7s ease-in-out infinite alternate;
   transition:transform .16s cubic-bezier(.2,.8,.22,1),box-shadow .2s ease,background-position .28s ease;
 }
 .btn-invoice:hover{
@@ -269,7 +269,7 @@ footer{padding-top:30px}
 /* Motion for reservation and onboarding pages */
 .motion-ready .reveal{
   opacity:0;transform:translate3d(0,16px,0) scale(.992);filter:blur(5px);
-  transition:opacity .31s ease var(--reveal-delay,0ms),transform .38s cubic-bezier(.2,.8,.22,1) var(--reveal-delay,0ms),filter .31s ease var(--reveal-delay,0ms);
+  transition:opacity .24s ease var(--reveal-delay,0ms),transform .3s cubic-bezier(.2,.8,.22,1) var(--reveal-delay,0ms),filter .24s ease var(--reveal-delay,0ms);
   will-change:opacity,transform,filter;
 }
 .motion-ready .reveal.is-visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
@@ -329,7 +329,7 @@ footer{padding-top:30px}
 
 /* Animated Nexora Studio brand lockup on reservation and onboarding pages */
 .brand img{
-  animation:sysLogoFloat 4.2s ease-in-out infinite;
+  animation:sysLogoFloat 3.2s ease-in-out infinite;
   transition:transform .36s cubic-bezier(.2,.8,.22,1),filter .3s ease;
   will-change:transform;
 }
@@ -338,9 +338,9 @@ footer{padding-top:30px}
   background:linear-gradient(105deg,var(--ink) 0%,var(--ink) 34%,#2f5a49 46%,#7a5137 54%,var(--ink) 68%,var(--ink) 100%);
   background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 1px 0 rgba(255,255,255,.7)) drop-shadow(0 7px 14px rgba(19,32,27,.13));
-  animation:sysBrandSheen 5.6s ease-in-out infinite;
+  animation:sysBrandSheen 4.2s ease-in-out infinite;
 }
-.brand-sub{animation:sysBrandFade 5.6s ease-in-out infinite}
+.brand-sub{animation:sysBrandFade 4.2s ease-in-out infinite}
 @keyframes sysLogoFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-3px) rotate(2deg)}}
 @keyframes sysBrandSheen{0%,55%{background-position:130% 0}86%,100%{background-position:-40% 0}}
 @keyframes sysBrandFade{0%,100%{opacity:.78}50%{opacity:1}}
@@ -350,16 +350,16 @@ footer{padding-top:30px}
 }
 
 /* Stronger, always-visible brand animation on reservation and onboarding pages */
-.brand{animation:sysBrandLift 3.8s ease-in-out infinite}
+.brand{animation:sysBrandLift 3s ease-in-out infinite}
 .brand:hover{animation-play-state:paused}
-.brand img{animation:sysLogoFloat 3.4s ease-in-out infinite,sysLogoGlow 3.4s ease-in-out infinite !important}
+.brand img{animation:sysLogoFloat 2.7s ease-in-out infinite,sysLogoGlow 2.7s ease-in-out infinite !important}
 .brand-name{
   background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 30%,#1d6f66 41%,#6aa53c 48%,#d17a2f 55%,var(--ink) 68%,var(--ink) 100%) !important;
   background-size:290% 100% !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;
-  animation:sysBrandSheen 4.4s linear infinite !important;
+  animation:sysBrandSheen 3.4s linear infinite !important;
   filter:drop-shadow(0 1px 0 rgba(255,255,255,.72)) drop-shadow(0 7px 14px rgba(19,32,27,.16));
 }
-.brand-sub{animation:sysBrandFade 3.2s ease-in-out infinite !important}
+.brand-sub{animation:sysBrandFade 2.6s ease-in-out infinite !important}
 @keyframes sysBrandLift{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes sysLogoFloat{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}50%{transform:translateY(-5px) rotate(5deg) scale(1.05)}}
 @keyframes sysLogoGlow{0%,100%{filter:drop-shadow(0 5px 10px rgba(19,32,27,.22)) drop-shadow(0 0 6px rgba(217,239,134,.18))}50%{filter:drop-shadow(0 10px 16px rgba(19,32,27,.28)) drop-shadow(0 0 16px rgba(108,220,255,.5))}}
@@ -371,7 +371,7 @@ footer{padding-top:30px}
 }
 
 /* Reserve page: animated buttons and staggered text inside every card */
-.reserve-page .btn:not(.btn-invoice){animation:reserveBtnNudge 4.2s ease-in-out infinite}
+.reserve-page .btn:not(.btn-invoice){animation:reserveBtnNudge 3.3s ease-in-out infinite}
 .reserve-page .actions .btn:nth-child(2){animation-delay:-2.1s}
 .reserve-page .next-actions .btn:nth-child(2){animation-delay:-1.4s}
 .reserve-page .btn:hover,.reserve-page .btn:active{animation:none !important}
@@ -380,7 +380,7 @@ footer{padding-top:30px}
   background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 32%,#1d6f66 44%,#8a5638 54%,var(--ink) 67%,var(--ink) 100%);
   background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 1px 0 rgba(255,255,255,.7)) drop-shadow(0 8px 16px rgba(19,32,27,.14));
-  animation:reserveCardSheen 5.2s ease-in-out infinite;
+  animation:reserveCardSheen 4s ease-in-out infinite;
 }
 .reserve-page .card:nth-child(2n) h3{animation-delay:-2.1s}
 .reserve-page .card:nth-child(3n) h3{animation-delay:-3.4s}
