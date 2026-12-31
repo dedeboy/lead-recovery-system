@@ -958,6 +958,94 @@
   @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.contact-card .contact-btn{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}}
   @media (prefers-reduced-motion:reduce){.contact-card .contact-btn{transition:none !important}.contact-card .contact-btn:hover{transform:none !important}}
 </style>
+
+<style id="main-card-motion">
+  /* Main page: animated buttons, card text and ROI boxes */
+  .btn-primary,.btn-ghost,.btn-ghost-light{animation:mainBtnNudge 4.2s ease-in-out infinite}
+  .actions .btn:nth-child(2),.next-actions .btn:nth-child(2){animation-delay:-1.5s}
+  .next-actions .btn:nth-child(3){animation-delay:-2.8s}
+  .btn-primary:hover,.btn-ghost:hover,.btn-ghost-light:hover{animation:none !important}
+  .btn-primary:active,.btn-ghost:active,.btn-ghost-light:active{animation:none !important}
+  @keyframes mainBtnNudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
+  .reveal.is-visible{will-change:auto}
+  #how .step .step-icon.reveal{transform:translateY(20px) scale(.8) rotate(-9deg)}
+  #how .step .step-icon.reveal.is-visible{transform:none}
+  #how .step.reveal.is-visible:hover .step-icon{transform:translateY(-3px) rotate(-4deg) scale(1.06)}
+  #how .step h3,.price-card h3{
+    background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 32%,#1d6f66 44%,#8a5638 54%,var(--ink) 67%,var(--ink) 100%);
+    background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 1px 0 rgba(255,255,255,.7)) drop-shadow(0 8px 16px rgba(19,32,27,.13));
+    animation:mainCardSheen 4.8s ease-in-out infinite;
+  }
+  #how .step:nth-child(2n) h3,.price-card:nth-child(2n) h3{animation-delay:-2s}
+  #how .step:nth-child(3n) h3{animation-delay:-3.2s}
+  @keyframes mainCardSheen{0%,55%{background-position:130% 0}86%,100%{background-position:-40% 0}}
+
+  .roi .field{transition:transform .24s cubic-bezier(.2,.8,.22,1)}
+  .roi .field:hover{transform:translateY(-2px)}
+  .roi .field input[type="number"]{transition:transform .22s cubic-bezier(.2,.8,.22,1),box-shadow .24s ease,border-color .22s ease,background .24s ease}
+  .roi .field input[type="number"]:hover{transform:translateY(-2px);border-color:rgba(217,239,134,.65);box-shadow:0 0 0 3px rgba(217,239,134,.1),0 10px 24px rgba(0,0,0,.2)}
+  .roi .results{animation:none}
+  .roi .results.bump{animation:roiBump .32s cubic-bezier(.2,.8,.22,1)}
+  @keyframes roiBump{0%{transform:scale(1)}45%{transform:scale(1.018)}100%{transform:scale(1)}}
+  .roi .result-row b,.roi .result-main strong{transition:color .2s ease,text-shadow .2s ease}
+
+  @media (max-width:700px){
+    .roi .field:hover,.roi .field input[type="number"]:hover{transform:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .btn-primary,.btn-ghost,.btn-ghost-light,#how .step h3,.price-card h3,.roi .results.bump{animation:none !important}
+    #how .step h3,.price-card h3{color:var(--ink) !important;-webkit-text-fill-color:var(--ink) !important;background:none !important;filter:none !important}
+    .roi .field,.roi .field input[type="number"]{transition:none !important}
+  }
+  @media print{
+    .btn-primary,.btn-ghost,.btn-ghost-light,#how .step h3,.price-card h3{animation:none !important}
+    #how .step h3,.price-card h3{color:var(--ink) !important;-webkit-text-fill-color:var(--ink) !important;background:none !important;filter:none !important}
+  }
+</style>
+
+<style id="next-step-glass">
+  /* Next Step card: deeper glass, multi-colour shadows and animated buttons */
+  .next{
+    background:
+      radial-gradient(circle at 0% 0%,rgba(255,190,130,.52),transparent 38%),
+      radial-gradient(circle at 100% 100%,rgba(108,220,255,.30),transparent 44%),
+      radial-gradient(circle at 86% 0%,rgba(255,140,195,.24),transparent 38%),
+      linear-gradient(135deg,rgba(247,112,66,.97) 0%,rgba(231,86,42,.94) 46%,rgba(190,62,31,.96) 100%) !important;
+    background-size:165% 165% !important;
+    border:1.5px solid rgba(255,255,255,.58) !important;
+    box-shadow:0 54px 124px rgba(199,67,27,.44),0 26px 60px rgba(231,86,42,.34),-30px 36px 78px rgba(108,220,255,.24),30px 36px 78px rgba(255,126,182,.22),inset 0 1px 0 rgba(255,255,255,.58),inset 0 -1px 0 rgba(255,255,255,.2) !important;
+    -webkit-backdrop-filter:blur(30px) saturate(180%) !important;backdrop-filter:blur(30px) saturate(180%) !important;
+    animation:nextGlassFlow 6.5s ease-in-out infinite alternate !important;
+    position:relative;overflow:hidden;
+  }
+  .next::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+    background:radial-gradient(circle at 10% 0%,rgba(255,255,255,.42),transparent 30%),linear-gradient(115deg,transparent 44%,rgba(255,255,255,.18) 50%,transparent 56%);
+  }
+  .next > *{position:relative;z-index:1}
+  @keyframes nextGlassFlow{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+  .next .contact-card{
+    background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.09)) !important;
+    border:1px solid rgba(255,255,255,.44) !important;
+    box-shadow:0 28px 62px rgba(92,25,8,.3),0 0 40px rgba(255,255,255,.14),14px 18px 46px rgba(108,220,255,.2),-14px 18px 42px rgba(255,140,195,.16),inset 0 1px 0 rgba(255,255,255,.48) !important;
+    -webkit-backdrop-filter:blur(26px) saturate(165%) !important;backdrop-filter:blur(26px) saturate(165%) !important;
+  }
+  .next-actions .btn{
+    animation:nextBtnFloat 3.8s ease-in-out infinite !important;
+    box-shadow:0 20px 44px rgba(40,16,8,.32),0 10px 24px rgba(12,24,18,.26),14px 16px 36px rgba(108,220,255,.18),-12px 16px 32px rgba(255,140,195,.14),inset 0 1px 0 rgba(255,255,255,.32) !important;
+  }
+  .next-actions .btn:nth-child(2){animation-delay:-1.25s !important}
+  .next-actions .btn:nth-child(3){animation-delay:-2.5s !important}
+  .next-actions .btn:hover,.next-actions .btn:active{animation:none !important}
+  @keyframes nextBtnFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  @media (prefers-reduced-motion:reduce){
+    .next,.next-actions .btn{animation:none !important}
+    .next-actions .btn:hover{transform:none !important}
+  }
+  @media print{.next{animation:none !important;box-shadow:none !important}.next::before{display:none}}
+</style>
 </head>
 <body>
 <div class="page-picture" aria-hidden="true"><img src="assets/photo-backdrop.svg" alt="" width="1600" height="1000"></div>
@@ -1315,6 +1403,13 @@
 
       var jobsToCover = job > 0 ? Math.ceil(12500 / job) : 0;
       document.getElementById("out-jobs-cover").textContent = jobsToCover <= 1 ? "1 job" : jobsToCover + " jobs";
+
+      var resultsBox = document.querySelector(".roi .results");
+      if (resultsBox && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        resultsBox.classList.remove("bump");
+        void resultsBox.offsetWidth;
+        resultsBox.classList.add("bump");
+      }
     }
 
     ids.forEach(function (id) {
@@ -1431,10 +1526,12 @@
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
       var revealSelector = [
         ".hero .eyebrow", ".hero h1", ".hero .lede", ".hero .actions", ".hero .hero-note", ".holo-stage",
-        ".section-head", ".equation", ".problem-copy > p", ".field-band-frame",
-        "#how .step", "#how .timeline", ".roi .field", ".roi .results",
-        ".price-card", ".guarantee > h2", ".guarantee > p",
-        ".faq-grid .faq-item", ".next > div:first-child", ".contact-card", "footer p"
+        ".section-head", ".equation", ".equation-row", ".problem-copy > p", ".field-band-frame",
+        "#how .step", "#how .step .step-icon", "#how .step h3", "#how .step p", "#how .timeline", "#how .timeline span",
+        ".roi .field", ".roi .field label", ".roi .field input", ".roi .field small", ".roi .results", ".roi .result-main", ".roi .result-row", ".roi .calc-note",
+        ".price-card", ".price-card .badge", ".price-card h3", ".price-card .price", ".price-card .price-sub", ".price-card .price-after", ".price-card li", ".price-card .price-foot",
+        ".guarantee > h2", ".guarantee > p",
+        ".faq-grid .faq-item", ".next > div:first-child", ".next .kicker", ".next h2", ".next p", ".next-facts", ".next-fact", ".next-actions", ".contact-card", ".contact-card > *", "footer p"
       ].join(", ");
       var revealEls = Array.prototype.slice.call(document.querySelectorAll(revealSelector));
       revealEls.forEach(function (el) {
