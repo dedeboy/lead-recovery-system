@@ -25,6 +25,12 @@
     ["click-linkedin", "LinkedIn outbound"],
     ["click-tiktok", "TikTok outbound"]
   ];
+  var UTMS = [
+    ["linkedin", "LinkedIn linked visits"],
+    ["tiktok", "TikTok linked visits"],
+    ["pinterest", "Pinterest linked visits"],
+    ["reddit", "Reddit linked visits"]
+  ];
 
   var lastData = null;
   var loading = false;
@@ -331,11 +337,23 @@
       sparks[s].style.width = (sparkPct[sk] || 0) + "%";
     }
 
+    var socialItems = UTMS.map(function (u) {
+      return [u[1], values["utm-" + u[0]] || 0];
+    });
+    var socialTotal = socialItems.reduce(function (sum, item) {
+      return sum + item[1];
+    }, 0);
+    var socialPct = total > 0 ? Math.min(100, Math.round((socialTotal / total) * 100)) : 0;
+    var ring = document.getElementById("socialRing");
+    if (ring) ring.style.strokeDashoffset = (125.66 * (1 - socialPct / 100)).toFixed(2);
+    var pctEl = document.getElementById("socialPct");
+    if (pctEl) pctEl.textContent = socialPct + "%";
+    renderBars(document.getElementById("socialBars"), socialItems, "orange");
     renderBars(document.getElementById("sourceBars"), refItems, "teal");
     renderBars(document.getElementById("pageBars"), pageItems, "");
     renderBars(document.getElementById("ctaBars"), ctaItems, "orange");
 
-    var days = lastDays(14);
+    var days = lastDays(10);
     var counts = days.map(function (day) {
       return values["day-" + day] || 0;
     });
@@ -353,13 +371,16 @@
       btn.classList.add("loading");
       btn.disabled = true;
     }
-    var days = lastDays(14);
+    var days = lastDays(10);
     var keys = ["pv-total", "pv-home", "pv-reserve", "pv-onboarding", "pv-next-step"];
     REFS.forEach(function (r) {
       keys.push("ref-" + r[0]);
     });
     CTAS.forEach(function (c) {
       keys.push(c[0]);
+    });
+    UTMS.forEach(function (u) {
+      keys.push("utm-" + u[0]);
     });
     days.forEach(function (d) {
       keys.push("day-" + d);

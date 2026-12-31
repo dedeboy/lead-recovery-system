@@ -64,7 +64,17 @@
   .kpi-spark i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--lime),var(--orange));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
   .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   .panel{padding:24px;animation:riseIn .9s cubic-bezier(.2,.8,.2,1) both}
-  .panel:nth-child(1){animation-delay:.42s}.panel:nth-child(2){animation-delay:.5s}.panel:nth-child(3){animation-delay:.58s}.panel:nth-child(4){animation-delay:.66s}.panel:nth-child(5){animation-delay:.74s}
+  .panel:nth-child(1){animation-delay:.42s}.panel:nth-child(2){animation-delay:.5s}.panel:nth-child(3){animation-delay:.58s}.panel:nth-child(4){animation-delay:.66s}.panel:nth-child(5){animation-delay:.74s}.panel:nth-child(6){animation-delay:.82s}
+  .panel{transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s ease}
+  .panel:hover{transform:translateY(-5px);border-color:rgba(217,239,134,.38)}
+  .panel::after{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);transform:translateX(-100%);animation:panelSheen 5.2s ease-in-out infinite;pointer-events:none}
+  @keyframes panelSheen{0%,42%{transform:translateX(-100%);opacity:.2}68%,100%{transform:translateX(100%);opacity:1}}
+  .gauge{position:relative;width:58px;height:58px;flex:0 0 auto;display:grid;place-items:center}
+  .gauge svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+  .gauge circle{fill:none;stroke-width:6}
+  .gauge-track{stroke:rgba(255,255,255,.12)}
+  .gauge-ring{stroke:var(--lime);stroke-linecap:round;stroke-dasharray:125.66;stroke-dashoffset:125.66;transition:stroke-dashoffset 1.3s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 5px rgba(217,239,134,.55))}
+  .gauge span{font-size:11px;font-weight:800;color:var(--lime);font-variant-numeric:tabular-nums}
   .panel.chart-panel{grid-column:1 / -1}
   .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:20px}
   .panel-label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--lime);display:block;margin-bottom:7px}
@@ -138,8 +148,13 @@
 
   <section class="grid">
     <article class="panel chart-panel">
-      <div class="panel-head"><div><span class="panel-label">Last 14 days</span><h2>Daily page views</h2></div><div class="legend"><span class="legend-dot"></span>views</div></div>
+      <div class="panel-head"><div><span class="panel-label">Last 10 days</span><h2>Daily page views</h2></div><div class="legend"><span class="legend-dot"></span>views</div></div>
       <div class="chart-wrap" id="chartWrap"><div class="chart-empty" id="chartEmpty">Waiting for the first tracked visits…</div><div class="chart-tip" id="chartTip"></div></div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head"><div><span class="panel-label">Social links</span><h2>Social media link clicks</h2></div><div class="gauge" aria-label="Share of visits from social links"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="gauge-track" cx="26" cy="26" r="20"/><circle class="gauge-ring" id="socialRing" cx="26" cy="26" r="20"/></svg><span id="socialPct">0%</span></div></div>
+      <div class="bars" id="socialBars"></div>
     </article>
 
     <article class="panel">
