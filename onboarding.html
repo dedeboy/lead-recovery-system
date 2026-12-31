@@ -32,7 +32,7 @@
     <section aria-labelledby="form-title">
       <h2 id="form-title" class="visually-hidden-heading">Onboarding form</h2>
       <form class="form-card" id="onboarding-form" novalidate>
-        <p class="form-section-title">1. Business and contact</p>
+        <h3 class="form-section-title"><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.6-1.4 1.5-2 2.5-2s1.9.6 2.5 2"/><path d="M14.5 10h3.5M14.5 14h2.5"/></svg></span><span>Business and contact</span></h3>
         <div class="form-grid">
           <div class="field"><label for="legal_name">Legal business name</label><input id="legal_name" name="legal_name" type="text" autocomplete="organization" required></div>
           <div class="field"><label for="trade_name">Trade name <span>(if different)</span></label><input id="trade_name" name="trade_name" type="text"></div>
@@ -46,7 +46,7 @@
           <div class="field"><label for="timezone">Time zone</label><input id="timezone" name="timezone" type="text" placeholder="e.g. America/Chicago, Europe/Amsterdam, Australia/Sydney"></div>
         </div>
 
-        <p class="form-section-title">2. Invoice and payment</p>
+        <h3 class="form-section-title"><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h4"/><path d="M9 12h6M9 16h4"/><path d="M16.5 18.5l1.5 1.5 2.5-3"/></svg></span><span>Invoice and payment</span></h3>
         <div class="form-grid">
           <div class="field"><label for="package">Package</label><select id="package" name="package"><option value="">Choose one</option><option>Founding client — $7,500</option><option>Standard build — $12,500</option><option>Multi-location or multi-workflow — quoted</option></select></div>
           <div class="field"><label for="invoice_ref">Invoice number</label><input id="invoice_ref" name="invoice_ref" type="text" placeholder="NXS-2027-001"></div>
@@ -54,7 +54,7 @@
           <div class="field"><label for="transfer_ref">Transfer reference</label><input id="transfer_ref" name="transfer_ref" type="text" placeholder="Reference shown on your bank transfer"></div>
         </div>
 
-        <p class="form-section-title">3. Phone and lead flow</p>
+        <h3 class="form-section-title"><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3.5h3l1.2 4-2 1.4a13.8 13.8 0 0 0 5.4 5.4l1.4-2 4 1.2v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 5.5 5.7a2 2 0 0 1 2-2.2z"/><path d="M15.5 5.5h5"/><path d="M18.2 3l2.8 2.5-2.8 2.5"/></svg></span><span>Phone and lead flow</span></h3>
         <div class="form-grid">
           <div class="field"><label for="main_phone">Main business phone number</label><input id="main_phone" name="main_phone" type="tel" required></div>
           <div class="field"><label for="phone_provider">Phone provider or system</label><input id="phone_provider" name="phone_provider" type="text" placeholder="e.g. RingCentral, Verizon, Google Voice"></div>
@@ -79,7 +79,7 @@
           </div>
         </div>
 
-        <p class="form-section-title">4. Systems and access</p>
+        <h3 class="form-section-title"><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.4"/><circle cx="8.5" cy="17" r="2.4"/></svg></span><span>Systems and access</span></h3>
         <p class="note mb-18"><strong>Security note:</strong> do not enter passwords or login credentials here. After kickoff we will use the platform’s secure access or invite process. This form only records the information we need to prepare your build.</p>
         <div class="form-grid">
           <div class="field"><label for="calendar">Calendar or booking link</label><input id="calendar" name="calendar" type="url" placeholder="https://..."></div>
@@ -91,7 +91,7 @@
           <div class="field"><label for="billing_contact">Third-party software billing contact</label><input id="billing_contact" name="billing_contact" type="text" placeholder="Name and email"></div>
         </div>
 
-        <p class="form-section-title">5. Messaging preferences</p>
+        <h3 class="form-section-title"><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5h15A1.5 1.5 0 0 1 21 7v8a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3v-3H4.5A1.5 1.5 0 0 1 3 15V7a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M7.5 9.5h9M7.5 12.5h5.5"/></svg></span><span>Messaging preferences</span></h3>
         <div class="form-grid">
           <div class="field"><label for="signoff">Message sign-off name</label><input id="signoff" name="signoff" type="text" placeholder="e.g. The team at [Company]"></div>
           <div class="field"><label for="tone">Preferred tone</label><select id="tone" name="tone"><option value="">Choose one</option><option>Direct and practical</option><option>Friendly and local</option><option>Short and professional</option><option>Other, described in notes</option></select></div>
