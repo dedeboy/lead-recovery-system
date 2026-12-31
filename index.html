@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Nexora Studio | Lead Recovery Systems for Roofing &amp; Restoration Contractors</title>
 <meta name="description" content="Nexora Studio builds 60-second lead recovery systems for roofing and restoration contractors. Missed calls and after-hours form leads get a text back, qualifying questions, and a booking link.">
 <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
@@ -1065,7 +1067,7 @@
           <p>Change the inputs to match your business. The default numbers are an example, not a claim about your results.</p>
         </div>
         <div class="calc-grid">
-          <form class="calc-form" id="roi-form" onsubmit="return false">
+          <form class="calc-form" id="roi-form">
             <div class="field">
               <label for="leads">Inbound leads per month</label>
               <input id="leads" type="number" min="1" max="100000" step="1" value="80">
@@ -1216,13 +1218,14 @@
               Run Your Numbers
             </a>
             <a class="btn btn-ghost-light" href="#contact-card">Book the walkthrough</a>
+            <a class="btn btn-ghost-light" href="reserve.html">Reserve a build slot</a>
           </div>
         </div>
         <aside class="contact-card" id="contact-card">
           <span>Book the walkthrough</span>
           <strong>Nexora Studio</strong>
           <p>Lead recovery systems for roofing and restoration contractors in the US, Canada, the Netherlands, and Australia.</p>
-          <div class="contact-line"><a href="https://github.com/dedeboy" target="_blank" rel="noopener">github.com/dedeboy</a></div>
+          <div class="contact-line"><a href="https://github.com/dedeboy" target="_blank" rel="noopener noreferrer">github.com/dedeboy</a></div>
           <p style="margin-top:16px; margin-bottom:0; font-size:13px; color:rgba(255,255,255,.68)">Message on GitHub with your city and monthly lead count. Ask for the 15-minute walkthrough.</p>
         </aside>
       </div>
@@ -1243,6 +1246,8 @@
     var ids = ["leads", "missed", "close", "job", "recovery"];
     var inputs = {};
     ids.forEach(function (id) { inputs[id] = document.getElementById(id); });
+    var roiForm = document.getElementById("roi-form");
+    if (roiForm) roiForm.addEventListener("submit", function (e) { e.preventDefault(); });
 
     function money(value) {
       if (!isFinite(value)) return "$0";
