@@ -470,3 +470,15 @@ footer{padding-top:30px}
 .social-links .btn{width:56px;height:56px;min-height:56px;padding:0;border-radius:17px}
 .social-links .btn svg{width:25px;height:25px;display:block}
 @media (max-width:640px){.social-links{display:flex;flex-wrap:wrap}.social-links .btn{width:52px;height:52px;flex:0 0 auto}}
+
+/* Stability pass: no page-load/scroll flicker on reserve and onboarding pages */
+html{scroll-behavior:auto !important}
+.bg img,.bg::before,.topbar,.brand,.brand img,.brand-name,.brand-sub,.hero h1,.summary.is-visible{animation:none !important}
+.reserve-page .btn:not(.btn-invoice),.reserve-page .card h3,.reserve-page .price{animation:none !important}
+.btn-invoice{animation:none !important;background-position:45% 50% !important}
+.hero h1{background:none !important;color:var(--ink) !important;-webkit-text-fill-color:var(--ink) !important;filter:none !important}
+.brand-name{background:none !important;color:var(--ink) !important;-webkit-text-fill-color:var(--ink) !important;filter:none !important}
+.form-card,.card,.note,.summary,.checks{transition:box-shadow .2s ease,border-color .2s ease,background .2s ease !important}
+.card:hover,.note:hover,.form-card:hover,.steps-row .card:hover{transform:none !important}
+.field input:hover,.field select:hover,.field textarea:hover{transform:none !important}
+.step-icon{animation:none !important}
