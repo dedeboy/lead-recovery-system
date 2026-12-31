@@ -1,53 +1,60 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Nexora Studio logo">
   <defs>
     <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#30483d"/>
-      <stop offset=".42" stop-color="#17271f"/>
-      <stop offset="1" stop-color="#09120f"/>
+      <stop offset="0" stop-color="#2d463b"/>
+      <stop offset=".42" stop-color="#14251e"/>
+      <stop offset="1" stop-color="#08120e"/>
     </linearGradient>
-    <linearGradient id="tileGloss" x1="0" y1="0" x2="1" y2=".8">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".34"/>
-      <stop offset=".5" stop-color="#ffffff" stop-opacity=".04"/>
-      <stop offset="1" stop-color="#000000" stop-opacity=".22"/>
+    <linearGradient id="gloss" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".42"/>
+      <stop offset=".42" stop-color="#ffffff" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".18"/>
     </linearGradient>
-    <linearGradient id="ridge" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fffdf5"/>
-      <stop offset=".55" stop-color="#f3e4ca"/>
-      <stop offset="1" stop-color="#d6b889"/>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3ffd0" stop-opacity=".95"/>
+      <stop offset=".3" stop-color="#8fe8ff" stop-opacity=".85"/>
+      <stop offset=".58" stop-color="#d9ef86" stop-opacity=".8"/>
+      <stop offset=".82" stop-color="#ffb38a" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ff8fcd" stop-opacity=".8"/>
     </linearGradient>
-    <radialGradient id="peakGlow" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#ffb37f" stop-opacity=".9"/>
-      <stop offset=".55" stop-color="#e7562a" stop-opacity=".34"/>
+    <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffdf6"/>
+      <stop offset=".55" stop-color="#f4e8d4"/>
+      <stop offset="1" stop-color="#d8bd95"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#e7562a"/>
+      <stop offset=".55" stop-color="#ff8e52"/>
+      <stop offset="1" stop-color="#ffd08d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffe1b6" stop-opacity=".62"/>
+      <stop offset=".55" stop-color="#e7562a" stop-opacity=".18"/>
       <stop offset="1" stop-color="#e7562a" stop-opacity="0"/>
     </radialGradient>
     <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="1.2"/>
+      <feGaussianBlur stdDeviation="1.1"/>
     </filter>
   </defs>
-  <!-- Beveled roof-tile emblem -->
-  <path d="M3 22L32 4l29 18v29c0 5-4 9-9 9H12c-5 0-9-4-9-9V22z" fill="#040b08" opacity=".35" transform="translate(0 1.6)"/>
-  <path d="M3 22L32 4l29 18v29c0 5-4 9-9 9H12c-5 0-9-4-9-9V22z" fill="url(#tile)"/>
-  <path d="M3 22L32 4l29 18v29c0 5-4 9-9 9H12c-5 0-9-4-9-9V22z" fill="url(#tileGloss)"/>
-  <path d="M4.6 22.5L32 5.6l27.4 16.9v28.2c0 4.3-3.3 7.7-7.9 7.7H12.5c-4.6 0-7.9-3.4-7.9-7.7V22.5z" fill="none" stroke="#d9ef86" stroke-width="1" opacity=".34"/>
-  <path d="M5.4 23.1L32 6.9l26.6 16.2" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".36"/>
-  <path d="M7 57.4C15 61.4 49 61.7 57 57.4" fill="none" stroke="#000000" stroke-width="1.6" opacity=".25"/>
+  <!-- Glass squircle tile -->
+  <rect x="4" y="5.4" width="56" height="56" rx="18" fill="#020806" opacity=".35"/>
+  <rect x="4" y="4" width="56" height="56" rx="18" fill="url(#tile)"/>
+  <rect x="5.1" y="5.1" width="53.8" height="53.8" rx="17" fill="none" stroke="url(#edge)" stroke-width="2.1"/>
+  <rect x="6" y="6" width="52" height="52" rx="16" fill="url(#gloss)"/>
+  <path d="M10 12.5C16 7.8 22 7.1 30 7.1" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity=".42"/>
 
-  <!-- Dimensional roof ridge -->
-  <path d="M14.5 42.2L32 25.4l17.5 16.8" fill="none" stroke="#06100c" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round" opacity=".6" transform="translate(0 1.6)"/>
-  <path d="M14.5 42.2L32 25.4l17.5 16.8" fill="none" stroke="url(#ridge)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M15.8 40.4L32 25.4" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+  <!-- N monogram -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21.5 45V21" stroke="#040b08" stroke-width="7.4" opacity=".42" transform="translate(.4 1.2)"/>
+    <path d="M43 45V21" stroke="#040b08" stroke-width="7.4" opacity=".42" transform="translate(.4 1.2)"/>
+    <path d="M21.5 21L43 43" stroke="#040b08" stroke-width="7.4" opacity=".42" transform="translate(.4 1.2)"/>
+    <path d="M21.5 45V21" stroke="url(#stroke)" stroke-width="5.2"/>
+    <path d="M43 45V21" stroke="url(#stroke)" stroke-width="5.2"/>
+    <path d="M21.5 21L43 43" stroke="url(#accent)" stroke-width="5.2"/>
+    <path d="M21.5 44V21" stroke="#ffffff" stroke-width="1" opacity=".45"/>
+  </g>
 
-  <!-- Signal arcs -->
-  <path d="M35.5 18.2c5 2.7 8.5 6.7 10.5 11.1" fill="none" stroke="#e2f5a0" stroke-width="3.1" stroke-linecap="round"/>
-  <path d="M37.2 13c6.7 3.8 11.7 9.5 14.5 15.8" fill="none" stroke="#cfe888" stroke-width="2.4" stroke-linecap="round" opacity=".62"/>
-  <path d="M35.5 18.2c5 2.7 8.5 6.7 10.5 11.1" fill="none" stroke="#ffffff" stroke-width=".9" stroke-linecap="round" opacity=".45"/>
-
-  <!-- Recovered lead pulse -->
-  <path d="M17 51.2h7.2l4.5-6.4 4.9 10.2 4.2-6h9.1" fill="none" stroke="#07110d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".42" transform="translate(0 1)"/>
-  <path d="M17 51.2h7.2l4.5-6.4 4.9 10.2 4.2-6h9.1" fill="none" stroke="#f06a3a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <!-- Peak light -->
-  <circle cx="32" cy="24.9" r="12" fill="url(#peakGlow)" filter="url(#soft)"/>
-  <circle cx="32" cy="24.9" r="4.3" fill="#e7562a" stroke="#fff8ea" stroke-width="1.5"/>
-  <circle cx="30.7" cy="23.5" r="1.2" fill="#ffd4b5" opacity=".85"/>
+  <!-- Signal light -->
+  <circle cx="46.5" cy="15.5" r="11" fill="url(#glow)" filter="url(#soft)"/>
+  <circle cx="46.5" cy="15.5" r="3.1" fill="#ff9b5e" stroke="#fff8ea" stroke-width="1.1"/>
 </svg>
