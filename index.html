@@ -118,7 +118,7 @@
   }
   .holo-rings span{
     position:absolute; inset:0; border-radius:50%; border:1px solid rgba(176,240,255,.48);
-    box-shadow:0 0 18px rgba(108,219,255,.24); animation:holoPulse 4.8s ease-out infinite;
+    box-shadow:0 0 18px rgba(108,219,255,.24); animation:holoPulse 3.6s ease-out infinite;
   }
   .holo-rings span:nth-child(2){animation-delay:1.6s}
   .holo-rings span:nth-child(3){animation-delay:3.2s}
@@ -129,12 +129,12 @@
     border:1px solid rgba(188,242,255,.46);
     box-shadow:0 24px 52px rgba(5,14,18,.4), 0 0 40px rgba(108,220,255,.24), inset 0 0 28px rgba(108,220,255,.08);
     backdrop-filter:blur(14px) saturate(1.25); -webkit-backdrop-filter:blur(14px) saturate(1.25);
-    animation:holoFloat 5.5s ease-in-out infinite;
+    animation:holoFloat 4.2s ease-in-out infinite;
   }
   .holo-card::before{
     content:""; position:absolute; inset:0; pointer-events:none;
     background:linear-gradient(118deg, transparent 18%, rgba(255,255,255,.2) 43%, rgba(126,226,255,.16) 51%, transparent 70%);
-    transform:translateX(-130%); animation:holoSheen 6.8s ease-in-out infinite;
+    transform:translateX(-130%); animation:holoSheen 5.2s ease-in-out infinite;
   }
   .holo-card::after{
     content:""; position:absolute; inset:0; pointer-events:none; opacity:.5; mix-blend-mode:screen;
@@ -831,16 +831,16 @@
 
   /* Scroll-reveal foundation: elements animate in as they enter the viewport */
   .reveal{
-    opacity:0; transform:translate3d(0,28px,0) scale(.985); filter:blur(7px);
-    transition:opacity .72s ease var(--reveal-delay,0ms), transform .86s cubic-bezier(.2,.8,.22,1) var(--reveal-delay,0ms), filter .72s ease var(--reveal-delay,0ms);
+    opacity:0; transform:translate3d(0,20px,0) scale(.988); filter:blur(6px);
+    transition:opacity .42s ease var(--reveal-delay,0ms), transform .52s cubic-bezier(.2,.8,.22,1) var(--reveal-delay,0ms), filter .42s ease var(--reveal-delay,0ms);
     will-change:opacity, transform, filter;
   }
   .reveal.is-visible{opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0)}
 
   /* Header / logo motion */
-  .topbar{animation:topbarIn .8s cubic-bezier(.2,.8,.22,1) both}
+  .topbar{animation:topbarIn .55s cubic-bezier(.2,.8,.22,1) both}
   .brand-mark img{
-    animation:logoFloat 6s ease-in-out infinite;
+    animation:logoFloat 4.6s ease-in-out infinite;
     transition:transform .5s cubic-bezier(.2,.8,.22,1), filter .4s ease;
     will-change:transform;
   }
@@ -848,13 +848,13 @@
   .brand-name{
     background:linear-gradient(105deg, var(--ink) 0%, var(--ink) 36%, #6a8778 47%, #caa077 53%, var(--ink) 65%, var(--ink) 100%);
     background-size:260% 100%; -webkit-background-clip:text; background-clip:text; color:transparent;
-    animation:wordmarkSheen 8.5s ease-in-out infinite;
+    animation:wordmarkSheen 6.2s ease-in-out infinite;
   }
   @keyframes topbarIn{from{opacity:0; transform:translateY(-14px) scale(.985)}to{opacity:1; transform:none}}
   @keyframes logoFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-3px) rotate(1.8deg)}}
   @keyframes wordmarkSheen{0%,58%{background-position:130% 0}86%,100%{background-position:-40% 0}}
   @keyframes bgDrift{0%{transform:scale(1.035) translate3d(0,0,0)}100%{transform:scale(1.09) translate3d(-1.2%,-1%,0)}}
-  .page-picture img{animation:bgDrift 32s ease-in-out infinite alternate; transform-origin:center; will-change:transform}
+  .page-picture img{animation:bgDrift 22s ease-in-out infinite alternate; transform-origin:center; will-change:transform}
 
   /* Buttons: liquid shine, lift and press */
   .btn{position:relative; overflow:hidden; isolation:isolate; will-change:transform}
@@ -881,7 +881,7 @@
     outline:1px solid rgba(255,255,255,.2); outline-offset:-3px;
   }
   .equation,.step,.price-card,details.faq-item,.contact-card{
-    transition:transform .4s cubic-bezier(.2,.8,.22,1), box-shadow .4s ease, border-color .3s ease;
+    transition:transform .28s cubic-bezier(.2,.8,.22,1), box-shadow .3s ease, border-color .24s ease;
   }
   .equation:hover,.step:hover,.price-card:hover,details.faq-item:hover,.contact-card:hover{
     transform:translateY(-6px) scale(1.012);
@@ -892,24 +892,24 @@
       28px 32px 74px rgba(108,220,255,.24), -28px 32px 68px rgba(255,140,195,.2) !important;
   }
   .equation:active,.step:active,.price-card:active,details.faq-item:active{transform:scale(.988); transition-duration:.12s}
-  .field-band-frame{transition:transform .5s cubic-bezier(.2,.8,.22,1), box-shadow .5s ease}
+  .field-band-frame{transition:transform .34s cubic-bezier(.2,.8,.22,1), box-shadow .34s ease}
   .field-band-frame img{transition:transform 1.4s cubic-bezier(.2,.8,.22,1), filter .5s ease}
   .field-band-frame:hover{transform:translateY(-4px) scale(1.006)}
   .field-band-frame:hover img{transform:scale(1.045); filter:saturate(1.04) contrast(1.04)}
-  .holo-card{transition:transform .4s cubic-bezier(.2,.8,.22,1), box-shadow .4s ease}
+  .holo-card{transition:transform .28s cubic-bezier(.2,.8,.22,1), box-shadow .3s ease}
   .holo-stage:hover .holo-card{transform:translateY(-4px) scale(1.015); box-shadow:0 34px 72px rgba(5,14,18,.5), 0 0 54px rgba(108,220,255,.38), 24px 20px 58px rgba(255,126,182,.25), -24px 22px 58px rgba(217,239,134,.18), inset 0 0 28px rgba(108,220,255,.15)}
-  .roi,.next{transition:transform .5s cubic-bezier(.2,.8,.22,1), box-shadow .5s ease}
+  .roi,.next{transition:transform .34s cubic-bezier(.2,.8,.22,1), box-shadow .34s ease}
   .roi:hover,.next:hover{transform:translateY(-4px)}
-  .guarantee{transition:transform .45s cubic-bezier(.2,.8,.22,1), box-shadow .45s ease}
+  .guarantee{transition:transform .3s cubic-bezier(.2,.8,.22,1), box-shadow .3s ease}
   .guarantee:hover{transform:translateY(-4px) scale(1.004)}
-  .step-icon{transition:transform .4s cubic-bezier(.2,.8,.22,1), box-shadow .4s ease}
+  .step-icon{transition:transform .28s cubic-bezier(.2,.8,.22,1), box-shadow .3s ease}
   .step:hover .step-icon{transform:translateY(-3px) rotate(-4deg) scale(1.06)}
   .price-card li::before{transition:transform .3s cubic-bezier(.2,.8,.22,1), box-shadow .3s ease}
   .price-card:hover li::before{transform:scale(1.3); box-shadow:0 0 12px rgba(231,86,42,.55)}
 
   /* Faster paper-unfolding FAQ with crisp bright edges */
-  .faq-panel{transition:height .36s cubic-bezier(.2,.9,.25,1) !important, opacity .22s ease !important, transform .4s cubic-bezier(.2,.9,.25,1) !important}
-  .js .faq-item .faq-answer{transition:opacity .2s ease .04s !important, transform .3s cubic-bezier(.2,.9,.25,1) .02s !important}
+  .faq-panel{transition:height .28s cubic-bezier(.2,.9,.25,1) !important, opacity .18s ease !important, transform .3s cubic-bezier(.2,.9,.25,1) !important}
+  .js .faq-item .faq-answer{transition:opacity .16s ease .03s !important, transform .24s cubic-bezier(.2,.9,.25,1) .015s !important}
   .faq-grid details.faq-item{border-color:rgba(255,255,255,.98) !important}
   .faq-grid details.faq-item.faq-open{
     box-shadow:
@@ -1443,7 +1443,7 @@
           return c.classList.contains("reveal");
         });
         var idx = Math.max(0, siblings.indexOf(el));
-        el.style.setProperty("--reveal-delay", Math.min(idx, 5) * 75 + "ms");
+        el.style.setProperty("--reveal-delay", Math.min(idx, 5) * 50 + "ms");
       });
       var revealObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
