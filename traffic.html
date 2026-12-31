@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src https://abacus.jasoncameron.dev; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>Nexora Studio — Traffic</title>
+<style>
+  :root{
+    --bg:#07110e; --ink:#f6f0df; --muted:#a9beb4; --lime:#d9ef86; --orange:#f4673a;
+    --glass:rgba(255,255,255,.065); --line:rgba(255,255,255,.13); --teal:#5fd7bd;
+    --shadow:0 30px 90px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden}
+  a{color:inherit}
+  .aura{position:fixed;border-radius:999px;pointer-events:none;filter:blur(80px);opacity:.5;will-change:transform;z-index:0}
+  .aura.a1{width:560px;height:560px;background:radial-gradient(circle,rgba(217,239,134,.5),rgba(217,239,134,0) 68%);top:-170px;left:-120px;animation:auraFloat1 18s ease-in-out infinite alternate}
+  .aura.a2{width:620px;height:620px;background:radial-gradient(circle,rgba(244,103,58,.42),rgba(244,103,58,0) 68%);bottom:-230px;right:-180px;animation:auraFloat2 22s ease-in-out infinite alternate}
+  .aura.a3{width:420px;height:420px;background:radial-gradient(circle,rgba(95,215,189,.28),rgba(95,215,189,0) 68%);top:35%;left:55%;animation:auraFloat3 26s ease-in-out infinite alternate}
+  @keyframes auraFloat1{0%{transform:translate3d(0,0,0) scale(1);opacity:.4}100%{transform:translate3d(120px,90px,0) scale(1.15);opacity:.62}}
+  @keyframes auraFloat2{0%{transform:translate3d(0,0,0) scale(1.05);opacity:.38}100%{transform:translate3d(-110px,-80px,0) scale(.95);opacity:.58}}
+  @keyframes auraFloat3{0%{transform:translate3d(-40px,20px,0) scale(.9);opacity:.2}100%{transform:translate3d(50px,-70px,0) scale(1.25);opacity:.4}}
+  .grid-lines{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:64px 64px;animation:gridDrift 24s linear infinite}
+  @keyframes gridDrift{0%{background-position:0 0,0 0}100%{background-position:0 64px,64px 0}}
+  .shell{position:relative;z-index:1;width:min(1220px,calc(100% - 40px));margin:0 auto;padding:28px 0 50px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 0 30px;animation:riseIn .8s cubic-bezier(.2,.8,.2,1) both}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{width:44px;height:44px;border-radius:14px;animation:logoFloat 3.4s ease-in-out infinite;will-change:transform}
+  @keyframes logoFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-4px) rotate(4deg) scale(1.04)}}
+  .brand-name{display:block;font-weight:800;letter-spacing:.15em;font-size:15px}
+  .brand-sub{display:block;color:var(--muted);font-size:12px;margin-top:3px;letter-spacing:.08em;text-transform:uppercase}
+  .top-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+  .live{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--glass);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .live-dot{width:8px;height:8px;border-radius:50%;background:var(--lime);position:relative;animation:pulseDot 1.8s ease-in-out infinite}
+  .live-dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--lime);animation:pulseRing 1.8s ease-out infinite}
+  @keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.72);opacity:.72}}
+  @keyframes pulseRing{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.3);opacity:0}}
+  .btn{appearance:none;border:1px solid rgba(255,255,255,.22);background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.06));color:var(--ink);border-radius:999px;padding:11px 18px;font:inherit;font-size:13px;font-weight:700;letter-spacing:.06em;cursor:pointer;transition:transform .2s ease,background .2s ease,border-color .2s ease}
+  .btn:hover{transform:translateY(-2px);background:rgba(217,239,134,.14);border-color:rgba(217,239,134,.6)}
+  .btn:active{transform:translateY(0) scale(.97)}
+  .btn .spin{display:inline-block;margin-right:7px;animation:spinSlow 7s linear infinite}
+  .btn.loading .spin{animation-duration:.8s}
+  @keyframes spinSlow{to{transform:rotate(360deg)}}
+  .hero{padding:6px 0 30px;animation:riseIn .9s .08s cubic-bezier(.2,.8,.2,1) both}
+  .eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--lime);margin-bottom:14px}
+  .hero h1{margin:0;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(42px,7vw,78px);line-height:1.02;letter-spacing:-.02em}
+  .hero h1 em{color:var(--lime);font-style:italic}
+  .hero p{max-width:640px;color:var(--muted);font-size:16px;line-height:1.6;margin:18px 0 0}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:10px 0 18px}
+  .kpi,.panel{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);backdrop-filter:blur(18px);overflow:hidden}
+  .kpi{padding:22px 22px 20px;animation:riseIn .8s cubic-bezier(.2,.8,.2,1) both}
+  .kpi:nth-child(1){animation-delay:.14s}.kpi:nth-child(2){animation-delay:.22s}.kpi:nth-child(3){animation-delay:.3s}.kpi:nth-child(4){animation-delay:.38s}
+  .kpi:hover{transform:translateY(-4px);border-color:rgba(217,239,134,.4);transition:transform .25s ease,border-color .25s ease}
+  .kpi::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(217,239,134,.8),transparent);animation:sheen 4.5s ease-in-out infinite}
+  @keyframes sheen{0%,100%{transform:translateX(-60%);opacity:.25}50%{transform:translateX(60%);opacity:1}}
+  .kpi-label{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+  .kpi-icon{width:28px;height:28px;border-radius:10px;display:grid;place-items:center;background:rgba(217,239,134,.12);color:var(--lime);font-size:14px}
+  .kpi-value{font-size:clamp(34px,4vw,52px);font-weight:800;letter-spacing:-.04em;margin:16px 0 4px;line-height:1}
+  .kpi-note{color:var(--muted);font-size:13px}
+  .kpi-spark{height:3px;border-radius:99px;background:rgba(255,255,255,.09);margin-top:18px;overflow:hidden}
+  .kpi-spark i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--lime),var(--orange));animation:sparkGrow 1.4s .45s cubic-bezier(.2,.8,.2,1) forwards}
+  @keyframes sparkGrow{to{width:var(--w,72%)}}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .panel{padding:24px;animation:riseIn .9s cubic-bezier(.2,.8,.2,1) both}
+  .panel:nth-child(1){animation-delay:.42s}.panel:nth-child(2){animation-delay:.5s}.panel:nth-child(3){animation-delay:.58s}.panel:nth-child(4){animation-delay:.66s}.panel:nth-child(5){animation-delay:.74s}
+  .panel.chart-panel{grid-column:1 / -1}
+  .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:20px}
+  .panel-label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--lime);display:block;margin-bottom:7px}
+  .panel h2{font-size:19px;margin:0;letter-spacing:-.02em}
+  .legend{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
+  .legend-dot{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px rgba(217,239,134,.8);animation:pulseDot 2s ease-in-out infinite}
+  .chart-wrap{position:relative;height:300px;width:100%;border-radius:18px;background:rgba(4,12,9,.28);border:1px solid rgba(255,255,255,.07);overflow:hidden}
+  .chart-wrap svg{width:100%;height:100%;display:block}
+  .chart-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px;pointer-events:none;opacity:.75}
+  .chart-line{fill:none;stroke:url(#lineGradient);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:drawLine 1.8s .35s cubic-bezier(.2,.8,.2,1) forwards}
+  @keyframes drawLine{to{stroke-dashoffset:0}}
+  .chart-area{opacity:0;animation:fadeArea 1.1s 1.2s ease forwards}
+  @keyframes fadeArea{to{opacity:1}}
+  .chart-point{transform-box:fill-box;transform-origin:center;opacity:0;animation:pointPop .55s cubic-bezier(.2,1.5,.4,1) forwards}
+  @keyframes pointPop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+  .chart-grid{opacity:0;animation:fadeIn .9s .2s ease forwards}
+  @keyframes fadeIn{to{opacity:1}}
+  .chart-tip{position:absolute;pointer-events:none;background:#10241d;border:1px solid rgba(217,239,134,.45);border-radius:12px;padding:9px 12px;font-size:12px;line-height:1.4;box-shadow:0 12px 30px rgba(0,0,0,.4);opacity:0;transform:translateY(6px);transition:opacity .18s ease,transform .18s ease;z-index:3}
+  .chart-tip.show{opacity:1;transform:translateY(0)}
+  .bars{display:flex;flex-direction:column;gap:16px}
+  .bar-row{display:grid;gap:8px}
+  .bar-meta{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+  .bar-meta span:first-child{color:var(--ink)}
+  .bar-meta strong{font-variant-numeric:tabular-nums;color:var(--lime)}
+  .bar-track{height:10px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;position:relative}
+  .bar-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--lime),var(--teal));position:relative;animation:barGrow 1.15s cubic-bezier(.2,.8,.2,1) forwards;overflow:hidden}
+  .bar-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.45) 48%,transparent 76%);transform:translateX(-100%);animation:barShine 2.8s ease-in-out infinite}
+  .bar-fill.orange{background:linear-gradient(90deg,var(--orange),#ffb078)}
+  .bar-fill.teal{background:linear-gradient(90deg,var(--teal),var(--lime))}
+  @keyframes barGrow{to{width:var(--w,0%)}}
+  @keyframes barShine{0%{transform:translateX(-100%)}55%,100%{transform:translateX(130%)}}
+  .note{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:var(--muted);font-size:13px;line-height:1.55}
+  .note strong{color:var(--ink)}
+  .pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:999px;padding:7px 11px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .pill i{width:6px;height:6px;border-radius:50%;background:var(--lime);display:inline-block;animation:pulseDot 1.7s ease-in-out infinite}
+  footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px 4px 0;color:var(--muted);font-size:12px;animation:riseIn .9s .85s cubic-bezier(.2,.8,.2,1) both}
+  footer a{color:var(--lime);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  @keyframes riseIn{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+  @media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.chart-wrap{height:250px}}
+  @media (max-width:560px){.shell{width:calc(100% - 26px);padding-top:18px}.top{align-items:flex-start}.hero{padding-bottom:22px}.kpi{padding:18px}.panel{padding:18px}.chart-wrap{height:220px}.brand-name{font-size:13px}.live{padding:8px 11px;font-size:10px}}
+  @media (prefers-reduced-motion:reduce){.aura,.grid-lines,.brand img,.live-dot,.live-dot::after,.kpi::before,.bar-fill::after{animation:none}}
+</style>
+</head>
+<body>
+<div class="aura a1"></div><div class="aura a2"></div><div class="aura a3"></div><div class="grid-lines"></div>
+<main class="shell">
+  <header class="top">
+    <div class="brand">
+      <img src="assets/logo-mark.svg" alt="Nexora Studio">
+      <div><span class="brand-name">NEXORA STUDIO</span><span class="brand-sub">Traffic intelligence</span></div>
+    </div>
+    <div class="top-right">
+      <div class="live"><span class="live-dot"></span>Live counters</div>
+      <button class="btn" id="refreshBtn" type="button"><span class="spin">↻</span>Refresh</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Site traffic · cookie-free</div>
+    <h1>Traffic that <em>moves.</em></h1>
+    <p>Live page views, traffic sources and call-to-action activity from the Nexora Studio site. No cookies, no personal data — just the numbers that matter.</p>
+  </section>
+
+  <section class="kpis" aria-label="Key metrics">
+    <article class="kpi"><div class="kpi-label">Total page views <span class="kpi-icon">◈</span></div><div class="kpi-value" data-kpi="total">0</div><div class="kpi-note">All pages combined</div><div class="kpi-spark"><i style="--w:78%"></i></div></article>
+    <article class="kpi"><div class="kpi-label">Home views <span class="kpi-icon">⌂</span></div><div class="kpi-value" data-kpi="home">0</div><div class="kpi-note">Main landing page</div><div class="kpi-spark"><i style="--w:62%"></i></div></article>
+    <article class="kpi"><div class="kpi-label">CTA clicks <span class="kpi-icon">↗</span></div><div class="kpi-value" data-kpi="cta">0</div><div class="kpi-note">Reserve + onboarding + social</div><div class="kpi-spark"><i style="--w:55%"></i></div></article>
+    <article class="kpi"><div class="kpi-label">Top source <span class="kpi-icon">◎</span></div><div class="kpi-value" data-kpi="source" style="font-size:30px;letter-spacing:-.02em">—</div><div class="kpi-note" data-kpi-note="source">Waiting for visits</div><div class="kpi-spark"><i style="--w:48%"></i></div></article>
+  </section>
+
+  <section class="grid">
+    <article class="panel chart-panel">
+      <div class="panel-head"><div><span class="panel-label">Last 14 days</span><h2>Daily page views</h2></div><div class="legend"><span class="legend-dot"></span>views</div></div>
+      <div class="chart-wrap" id="chartWrap"><div class="chart-empty" id="chartEmpty">Waiting for the first tracked visits…</div><div class="chart-tip" id="chartTip"></div></div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head"><div><span class="panel-label">Sources</span><h2>Where visitors come from</h2></div></div>
+      <div class="bars" id="sourceBars"></div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head"><div><span class="panel-label">Pages</span><h2>Page views</h2></div></div>
+      <div class="bars" id="pageBars"></div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head"><div><span class="panel-label">Actions</span><h2>CTA activity</h2></div></div>
+      <div class="bars" id="ctaBars"></div>
+    </article>
+
+    <article class="panel">
+      <div class="note"><span><strong>How this works:</strong> lightweight visits and clicks are counted without cookies or personal data. Open this page any time to see live totals.</span><span class="pill"><i></i>Tracking active</span></div>
+    </article>
+  </section>
+
+  <footer><span>Last updated <span id="updated">—</span></span><a href="index.html">← Back to Nexora Studio</a></footer>
+</main>
+<script src="assets/traffic-dashboard.js" defer></script>
+</body>
+</html>
