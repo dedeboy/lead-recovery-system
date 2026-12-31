@@ -42,7 +42,7 @@
       return child.classList && child.classList.contains("reveal");
     });
     var index = Math.max(0, siblings.indexOf(el));
-    el.style.setProperty("--reveal-delay", Math.min(index, 6) * 70 + "ms");
+    el.style.setProperty("--reveal-delay", Math.min(index, 6) * 45 + "ms");
   });
 
   var observer = new IntersectionObserver(function (entries) {
