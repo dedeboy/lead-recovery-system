@@ -29,7 +29,9 @@
     ["linkedin", "LinkedIn linked visits"],
     ["tiktok", "TikTok linked visits"],
     ["pinterest", "Pinterest linked visits"],
-    ["reddit", "Reddit linked visits"]
+    ["reddit", "Reddit linked visits"],
+    ["threads", "Threads linked visits"],
+    ["youtube", "YouTube linked visits"]
   ];
 
   var lastData = null;
@@ -353,7 +355,7 @@
     renderBars(document.getElementById("pageBars"), pageItems, "");
     renderBars(document.getElementById("ctaBars"), ctaItems, "orange");
 
-    var days = lastDays(10);
+    var days = lastDays(7);
     var counts = days.map(function (day) {
       return values["day-" + day] || 0;
     });
@@ -371,7 +373,7 @@
       btn.classList.add("loading");
       btn.disabled = true;
     }
-    var days = lastDays(10);
+    var days = lastDays(7);
     var keys = ["pv-total", "pv-home", "pv-reserve", "pv-onboarding", "pv-next-step"];
     REFS.forEach(function (r) {
       keys.push("ref-" + r[0]);
