@@ -1055,6 +1055,16 @@
   .page-picture img,.next,.next::before,.roi,.guarantee,.brand-mark img,.brand-name,.holo-card,.holo-rings span,.card,.step-icon{animation:none !important}
   .next,.roi,.guarantee,.field-band-frame,.holo-card,.card,.step-icon{transition-duration:.18s !important}
 </style>
+
+<style id="brand-gpu-pass">
+  /* Logo and wordmark: subtle transform/opacity only, no filter or gradient repaint */
+  .brand-mark img{animation:mainLogoFloat 3.2s ease-in-out infinite !important;filter:none !important;transition:none !important;will-change:transform}
+  .brand:hover .brand-mark img{animation-play-state:paused;transform:rotate(-4deg) scale(1.05);filter:none !important}
+  .brand-name{background:none !important;color:var(--ink) !important;-webkit-text-fill-color:var(--ink) !important;filter:none !important;text-shadow:0 1px 0 rgba(255,255,255,.72) !important;display:inline-block;animation:mainWordLift 3.2s ease-in-out infinite !important;will-change:transform,opacity}
+  @keyframes mainLogoFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-2px) rotate(1.5deg)}}
+  @keyframes mainWordLift{0%,100%{transform:translateY(0);opacity:.94}50%{transform:translateY(-1px);opacity:1}}
+  @media (prefers-reduced-motion:reduce){.brand-mark img,.brand-name{animation:none !important}}
+</style>
 </head>
 <body>
 <div class="page-picture" aria-hidden="true"><img src="assets/photo-backdrop.svg" alt="" width="1600" height="1000"></div>
