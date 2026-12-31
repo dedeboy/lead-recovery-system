@@ -507,3 +507,11 @@ html{scroll-behavior:auto !important}
 @keyframes sysWordmarkLift{0%,100%{transform:translateY(0);opacity:.94}50%{transform:translateY(-1px);opacity:1}}
 
 .note-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+
+/* Visible GPU-only brand motion on all system pages */
+.brand img{animation:sysLogoFloatStrong 3s ease-in-out infinite !important;filter:none !important}
+.brand-name{animation:sysWordmarkStrong 3s ease-in-out infinite !important}
+.brand-sub{animation:sysSubStrong 3s ease-in-out infinite !important}
+@keyframes sysLogoFloatStrong{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}50%{transform:translateY(-4px) rotate(4deg) scale(1.04)}}
+@keyframes sysWordmarkStrong{0%,100%{transform:translateY(0);opacity:.86}50%{transform:translateY(-2px);opacity:1}}
+@keyframes sysSubStrong{0%,100%{opacity:.6}50%{opacity:1}}
