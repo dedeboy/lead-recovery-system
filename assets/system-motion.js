@@ -27,6 +27,11 @@
     "footer"
   ].join(", ");
 
+  var isReserve = document.body.classList.contains("reserve-page");
+  if (isReserve) {
+    selector += ", .card > .ribbon, .card > h3, .card > p, .card > ul > li, .card > .small, .cta-panel > h2, .cta-panel > p, .cta-panel > .actions";
+  }
+
   var elements = Array.prototype.slice.call(document.querySelectorAll(selector)).filter(function (el) {
     return !el.closest(".summary");
   });
