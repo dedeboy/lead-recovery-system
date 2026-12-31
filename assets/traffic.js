@@ -18,6 +18,7 @@
     if (path === "index.html") return "home";
     if (path === "reserve.html") return "reserve";
     if (path === "onboarding.html") return "onboarding";
+    if (path === "next-step.html") return "next-step";
     return "other";
   }
 

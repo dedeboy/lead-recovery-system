@@ -1,0 +1,91 @@
+/* Next Step page — matches the Nexora system palette: cream, ink, orange, lime. */
+.next-page .hero{padding-bottom:34px}
+.next-split{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:24px;align-items:stretch;padding:10px 0 24px}
+.next-main{
+  background:linear-gradient(145deg,#f5754b 0%,#e7562a 58%,#cf451c 100%);
+  color:#fff;
+  border-radius:30px;
+  padding:clamp(28px,4vw,48px);
+  box-shadow:0 30px 70px rgba(160,54,18,.22),inset 0 1px 0 rgba(255,255,255,.28);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-width:0;
+}
+.next-main::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 88% 12%,rgba(255,255,255,.24),transparent 42%);
+  pointer-events:none;
+}
+.next-main > *{position:relative;z-index:1}
+.next-kicker{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.78);margin:0 0 12px}
+.next-main h2{color:#fff;font-size:clamp(32px,4.2vw,48px);max-width:15ch;margin-bottom:16px;text-shadow:0 2px 20px rgba(93,26,8,.36),0 1px 2px rgba(93,26,8,.28)}
+.next-main p{color:rgba(255,255,255,.86);font-size:16px;line-height:1.55;max-width:54ch;margin:0 0 24px;text-shadow:0 1px 10px rgba(93,26,8,.28)}
+.next-facts{display:flex;flex-wrap:wrap;gap:0;margin:0 0 26px;border-top:1px solid rgba(255,255,255,.26);border-bottom:1px solid rgba(255,255,255,.26)}
+.next-fact{flex:1 1 130px;min-width:0;padding:13px 18px 13px 0;border-right:1px solid rgba(255,255,255,.24)}
+.next-fact + .next-fact{padding-left:18px}
+.next-fact:last-child{border-right:0;padding-right:0}
+.next-fact span{display:block;margin-bottom:3px;font-size:11.5px;line-height:1.35;color:rgba(255,255,255,.66)}
+.next-fact strong{display:block;font-size:16px;line-height:1.3;font-weight:800;color:#fff}
+.next-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.next-actions .btn{width:auto;max-width:100%;box-sizing:border-box}
+.next-main .btn-dark{background:linear-gradient(180deg,#1b3027,#0d1915);color:#fff;border-color:rgba(255,255,255,.14)}
+.next-main .btn-secondary{background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.82));color:var(--ink);border-color:rgba(255,255,255,.84)}
+
+.contact-panel{
+  background:linear-gradient(155deg,rgba(20,33,27,.97),rgba(13,25,20,.93));
+  border:1px solid rgba(20,33,27,.18);
+  border-radius:30px;
+  padding:clamp(24px,3vw,36px);
+  color:#fff;
+  box-shadow:0 30px 70px rgba(19,32,27,.16),inset 0 1px 0 rgba(255,255,255,.12);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.contact-panel > span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:rgba(255,255,255,.6);margin-bottom:8px}
+.contact-panel strong{display:block;font-family:var(--display);font-size:clamp(28px,5vw,36px);line-height:1.08;margin-bottom:12px;font-weight:600;color:#fff}
+.contact-panel p{font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.76);margin:0 0 10px}
+.contact-actions{display:grid;gap:10px;margin:18px 0 0}
+.contact-btn{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 14px;
+  border-radius:16px;
+  text-decoration:none;
+  color:#fff;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.06));
+  border:1px solid rgba(255,255,255,.24);
+  transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease;
+  min-width:0;
+}
+.contact-btn:hover{transform:translateY(-2px);border-color:var(--lime);background:rgba(255,255,255,.12);box-shadow:0 16px 34px rgba(0,0,0,.28)}
+.contact-btn:active{transform:scale(.98)}
+.contact-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;font-weight:800;color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.38)}
+.contact-text{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;line-height:1.2}
+.contact-text > span{font-size:10px;line-height:1.2;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.68);margin:0}
+.contact-text small{font-size:14px;line-height:1.3;font-weight:700;color:#fff;overflow-wrap:anywhere}
+.contact-note{margin-top:16px !important;margin-bottom:0 !important;font-size:13px !important;color:rgba(255,255,255,.62) !important}
+
+.next-page footer{padding:26px 0 40px;text-align:center;font-size:13px;color:var(--muted);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+
+@media (max-width:900px){
+  .next-split{grid-template-columns:1fr;gap:16px}
+  .next-main,.contact-panel{border-radius:24px}
+}
+@media (max-width:640px){
+  .next-main{padding:30px 20px}
+  .contact-panel{padding:24px 20px}
+  .next-actions .btn{flex:1 1 100%;width:100%;white-space:normal;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .contact-btn{transition:none}
+  .contact-btn:hover{transform:none}
+}

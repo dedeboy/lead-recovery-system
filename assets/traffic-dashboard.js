@@ -16,7 +16,8 @@
   var PAGES = [
     ["home", "Home"],
     ["reserve", "Reserve page"],
-    ["onboarding", "Onboarding form"]
+    ["onboarding", "Onboarding form"],
+    ["next-step", "Next step page"]
   ];
   var CTAS = [
     ["click-reserve", "Reserve clicks"],
@@ -353,7 +354,7 @@
       btn.disabled = true;
     }
     var days = lastDays(14);
-    var keys = ["pv-total", "pv-home", "pv-reserve", "pv-onboarding"];
+    var keys = ["pv-total", "pv-home", "pv-reserve", "pv-onboarding", "pv-next-step"];
     REFS.forEach(function (r) {
       keys.push("ref-" + r[0]);
     });
